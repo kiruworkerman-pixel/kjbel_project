@@ -117,6 +117,12 @@ h1, h2, h3, h4 {
   color: var(--primary);
 }
 
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
 .unit-toggle, .diet-filter {
   display: inline-flex;
   background: var(--bg-alt);
@@ -141,6 +147,30 @@ h1, h2, h3, h4 {
   background: var(--surface);
   color: var(--primary);
   box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+}
+
+.user-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  padding: 0.28rem 0.6rem 0.28rem 0.38rem;
+  border-radius: 999px;
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+.user-avatar {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-size: 0.75rem;
+  font-weight: 700;
 }
 
 /* Buttons */
@@ -200,6 +230,85 @@ h1, h2, h3, h4 {
 
 .full-width {
   width: 100%;
+}
+
+/* Auth Modal */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(4px);
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+}
+
+.auth-modal {
+  width: min(420px, 100%);
+  position: relative;
+  animation: modalPop 0.18s ease-out;
+}
+
+@keyframes modalPop {
+  from { opacity: 0; transform: translateY(8px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.modal-close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  font-size: 1.1rem;
+  cursor: pointer;
+  color: var(--text-muted);
+}
+
+.auth-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: var(--bg-alt);
+  padding: 4px;
+  border-radius: var(--radius-sm);
+  margin: 1rem 0 1.25rem;
+}
+
+.auth-tab {
+  border: none;
+  background: transparent;
+  padding: 0.5rem;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.auth-tab.active {
+  background: var(--surface);
+  color: var(--primary);
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.auth-error {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #b91c1c;
+  padding: 0.6rem 0.8rem;
+  border-radius: 8px;
+  font-size: 0.83rem;
+  margin-bottom: 0.75rem;
 }
 
 /* Hero */
@@ -770,6 +879,11 @@ h1, h2, h3, h4 {
   gap: 0.65rem;
 }
 
+.meal-card.done {
+  background: #f0fdf4;
+  border-color: #bbf7d0;
+}
+
 .meal-header {
   display: flex;
   justify-content: space-between;
@@ -1079,7 +1193,6 @@ h1, h2, h3, h4 {
     grid-template-columns: 1fr;
   }
 }
-
   </style>
 </head>
 <body>
@@ -1090,15 +1203,27 @@ h1, h2, h3, h4 {
         <span>ApexHeight <strong>AI</strong></span>
       </a>
       <nav class="nav-links" aria-label="Main navigation">
-        <a href="#assessment">Genetics &amp; Height</a>
+        <a href="#assessment">Genetics & Height</a>
         <a href="#workout">What to Work</a>
         <a href="#nutrition">What to Eat</a>
         <a href="#ai-coach">AI Coach</a>
         <a href="#tracker">Tracker</a>
       </nav>
-      <div class="unit-toggle" role="group" aria-label="Measurement unit">
-        <button type="button" class="unit-btn active" data-unit="cm">cm</button>
-        <button type="button" class="unit-btn" data-unit="ft">ft / in</button>
+      <div class="topbar-actions">
+        <div class="unit-toggle" role="group" aria-label="Measurement unit">
+          <button type="button" class="unit-btn active" data-unit="cm">cm</button>
+          <button type="button" class="unit-btn" data-unit="ft">ft / in</button>
+        </div>
+
+        <!-- Logged Out State -->
+        <button type="button" class="btn btn-primary btn-sm" id="openLoginBtn">Log In</button>
+
+        <!-- Logged In State -->
+        <div class="user-pill hidden" id="userAccountPill">
+          <span class="user-avatar" id="userAvatarInitial">U</span>
+          <span id="userDisplayName">User</span>
+          <button type="button" class="btn btn-ghost btn-sm" id="logoutBtn" style="padding: 0.2rem 0.55rem; font-size: 0.75rem;">Log out</button>
+        </div>
       </div>
     </div>
   </header>
@@ -1108,13 +1233,13 @@ h1, h2, h3, h4 {
     <section class="hero">
       <div class="container hero-grid">
         <div class="hero-copy">
-          <div class="pill">Science-Backed Growth &amp; Posture Optimization</div>
+          <div class="pill">Science-Backed Growth & Posture Optimization</div>
           <h1>Unlock Your Natural Height Potential with Daily AI Coaching</h1>
           <p class="hero-subtitle">
             Calculate your genetic target using your father's and mother's height, optimize your body's natural growth hormone (HGH) pulses through deep sleep, sprint/stretch routines, and bone-building nutrition — all in one daily planner.
           </p>
           <div class="hero-actions">
-            <a href="#assessment" class="btn btn-primary">Check Your Genes &amp; Height</a>
+            <a href="#assessment" class="btn btn-primary">Check Your Genes & Height</a>
             <a href="#ai-coach" class="btn btn-secondary">Ask the AI Coach</a>
           </div>
           <div class="medical-notice" role="note">
@@ -1124,7 +1249,7 @@ h1, h2, h3, h4 {
 
         <div class="hero-summary-card">
           <div class="summary-header">
-            <span class="summary-label">Your Live Profile Snapshot</span>
+            <span class="summary-label" id="heroSnapshotTitle">Your Live Profile Snapshot</span>
             <span class="status-badge" id="heroPhaseBadge">Ready to Calculate</span>
           </div>
           <div class="hero-metrics">
@@ -1158,8 +1283,8 @@ h1, h2, h3, h4 {
     <section id="assessment" class="section">
       <div class="container">
         <div class="section-head">
-          <span class="step-tag">Step 01 • Genetics &amp; Biometrics</span>
-          <h2>Father's Genes, Mother's Genes &amp; Your Height Profile</h2>
+          <span class="step-tag">Step 01 • Genetics & Biometrics</span>
+          <h2>Father's Genes, Mother's Genes & Your Height Profile</h2>
           <p>Enter your family height genes and lifestyle habits to calculate your mid-parental target range and growth hormone readiness.</p>
         </div>
 
@@ -1257,13 +1382,13 @@ h1, h2, h3, h4 {
                 <select id="postureSelect">
                   <option value="slouched">Slouched / Forward Neck</option>
                   <option value="average" selected>Average</option>
-                  <option value="upright">Upright &amp; Aligned</option>
+                  <option value="upright">Upright & Aligned</option>
                 </select>
               </div>
             </div>
 
             <div class="form-footer">
-              <button type="submit" class="btn btn-primary">Analyze My Height &amp; Genes</button>
+              <button type="submit" class="btn btn-primary">Analyze My Height & Genes</button>
               <span class="save-note" id="profileSavedNote">Auto-saved to your browser</span>
             </div>
           </form>
@@ -1301,9 +1426,7 @@ h1, h2, h3, h4 {
               </div>
             </div>
 
-            <div class="insights-list" id="geneticInsights">
-              <!-- Populated dynamically by app.js -->
-            </div>
+            <div class="insights-list" id="geneticInsights"></div>
           </div>
         </div>
       </div>
@@ -1315,7 +1438,7 @@ h1, h2, h3, h4 {
         <div class="section-head head-with-controls">
           <div>
             <span class="step-tag">Step 02 • What to Work Every Day</span>
-            <h2>Daily Natural GH, Stretching &amp; Posture Routine</h2>
+            <h2>Daily Natural GH, Stretching & Posture Routine</h2>
             <p>Targeted exercises to decompress your spine, fix posture, and trigger natural growth hormone pulses during deep sleep.</p>
           </div>
           <div class="timer-widget card">
@@ -1334,7 +1457,7 @@ h1, h2, h3, h4 {
           <div class="card routine-card">
             <div class="routine-head">
               <span class="time-badge morning">Morning • 12 min</span>
-              <h3>Spinal Decompression &amp; Alignment</h3>
+              <h3>Spinal Decompression & Alignment</h3>
             </div>
             <ul class="task-list" id="morningWorkList"></ul>
           </div>
@@ -1364,89 +1487,87 @@ h1, h2, h3, h4 {
         <div class="section-head head-with-controls">
           <div>
             <span class="step-tag">Step 03 • What to Eat Every Day</span>
-            <h2>Daily Bone-Building &amp; HGH-Friendly Meal Plan</h2>
-            <p>Foods rich in complete protein, arginine, calcium, vitamin D3, zinc, and magnesium — timed to support nocturnal growth hormone release.</p>
+            <h2>Daily Bone-Building & HGH-Friendly Meal Plan</h2>
+            <p>Foods rich in complete protein, arginine, calcium, vitamin D3, zinc, and magnesium to support bone mineralization and overnight GH secretion.</p>
           </div>
-          <div class="diet-filter" role="group" aria-label="Dietary preference">
+          <div class="diet-filter" role="group" aria-label="Diet preference">
             <button type="button" class="filter-btn active" data-diet="balanced">Balanced</button>
             <button type="button" class="filter-btn" data-diet="vegetarian">Vegetarian</button>
             <button type="button" class="filter-btn" data-diet="dairyfree">Dairy-Free</button>
           </div>
         </div>
 
-        <div class="nutrient-targets" id="nutrientTargets">
+        <div class="nutrient-targets">
           <div class="card nutrient-pill">
             <span>Daily Protein</span>
-            <strong id="targetProtein">110g</strong>
-            <small>Tissue &amp; IGF-1 support</small>
+            <strong id="proteinTargetVal">110 g</strong>
+            <small>IGF-1 & tissue synthesis</small>
           </div>
           <div class="card nutrient-pill">
-            <span>Calcium</span>
-            <strong id="targetCalcium">1,200 mg</strong>
-            <small>Bone mineral density</small>
+            <span>Calcium + D3</span>
+            <strong>1,300 mg</strong>
+            <small>Epiphyseal bone matrix</small>
           </div>
           <div class="card nutrient-pill">
-            <span>Vitamin D3</span>
-            <strong id="targetVitD">1,000–2,000 IU</strong>
-            <small>Calcium absorption</small>
+            <span>Zinc & Magnesium</span>
+            <strong>11 mg / 400 mg</strong>
+            <small>Deep slow-wave sleep</small>
           </div>
           <div class="card nutrient-pill">
-            <span>Water Goal</span>
-            <strong id="targetWater">2.6 L</strong>
-            <small>Spinal disc hydration</small>
+            <span>Pre-Sleep Fast</span>
+            <strong>2.5 hrs</strong>
+            <small>Keeps insulin low for GH spike</small>
           </div>
         </div>
 
-        <div class="meals-grid" id="mealsGrid">
-          <!-- Populated dynamically by app.js -->
-        </div>
+        <div class="meals-grid" id="mealsGrid"></div>
 
         <div class="card gh-timing-tip">
-          <div>
-            <strong>Why Meal Timing Matters for Growth Hormone:</strong>
-            Eating heavy sugar or refined carbs right before sleep spikes insulin, which temporarily suppresses your body's largest natural HGH pulse (released 60–90 minutes after falling asleep). Finish dinner 2.5–3 hours before bed; if hungry late, choose light protein like Greek yogurt or a handful of pumpkin seeds.
-          </div>
+          <strong>HGH Insulin Rule:</strong> Avoid refined sugar and heavy carbs within 2–3 hours of bedtime. High blood insulin blunts your largest natural growth hormone surge during the first 90 minutes of deep sleep.
         </div>
       </div>
     </section>
 
-    <!-- Section 4: Interactive AI Height Coach -->
+    <!-- Section 4: AI Height Coach -->
     <section id="ai-coach" class="section section-alt">
       <div class="container">
         <div class="section-head">
-          <span class="step-tag">Step 04 • Personalized AI Coach</span>
-          <h2>Ask ApexHeight AI About Your Genes, Workouts &amp; Meals</h2>
-          <p>The AI automatically reads your profile (your height, father's &amp; mother's genes, age, sleep, and posture) to tailor every answer.</p>
+          <span class="step-tag">Step 04 • Interactive Guidance</span>
+          <h2>ApexHeight AI Coach</h2>
+          <p>Ask questions about your parental height genes, growth plate timing, natural HGH habits, posture fixes, or daily meal swaps.</p>
         </div>
 
         <div class="ai-layout">
           <div class="card ai-sidebar">
-            <h3>Quick Questions</h3>
-            <div class="prompt-chips">
-              <button type="button" class="chip-btn" data-prompt="Analyze my father's genes and mother's genes compared to my current height.">Analyze my father's genes vs my height</button>
-              <button type="button" class="chip-btn" data-prompt="Build my exact schedule for today: what to work and what to eat.">Build my exact schedule for today</button>
-              <button type="button" class="chip-btn" data-prompt="How do I maximize natural growth hormone (HGH) without supplements?">How to boost growth hormone naturally</button>
-              <button type="button" class="chip-btn" data-prompt="Can I still grow taller at my current age?">Can I still grow taller at my age?</button>
-              <button type="button" class="chip-btn" data-prompt="What should I eat tonight before sleep for better GH release?">What should I eat tonight?</button>
+            <div>
+              <h3>Quick Coach Prompts</h3>
+              <div class="prompt-chips">
+                <button type="button" class="chip-btn" data-prompt="Analyze my height potential based on my father and mother's height.">Analyze my parent genes & target</button>
+                <button type="button" class="chip-btn" data-prompt="How do I maximize natural growth hormone tonight without supplements?">Maximize natural GH tonight</button>
+                <button type="button" class="chip-btn" data-prompt="Build me a 15-minute posture & spinal decompression routine.">15-min posture & spine routine</button>
+                <button type="button" class="chip-btn" data-prompt="What are the top 6 foods for bone density and natural IGF-1?">Top foods for bone & IGF-1</button>
+              </div>
             </div>
 
             <div class="api-optional-box">
-              <button type="button" class="link-toggle" id="toggleApiPanel">Optional: Connect Live LLM API Key ▾</button>
-              <div id="apiKeyPanel" class="api-panel hidden">
-                <p>Works 100% offline with built-in coaching logic. Optionally paste an OpenAI-compatible API key (stored in memory only) for free-form LLM chat.</p>
-                <input type="password" id="customApiKey" placeholder="sk-... (optional, stays in browser)" />
-                <input type="text" id="customApiBase" placeholder="https://api.openai.com/v1" value="https://api.openai.com/v1" />
-                <input type="text" id="customModelName" placeholder="gpt-4o-mini" value="gpt-4o-mini" />
+              <button type="button" class="link-toggle" id="toggleApiPanelBtn">Optional: Connect OpenAI API Key</button>
+              <div class="api-panel hidden" id="apiPanel">
+                <p>Runs locally in your browser. Leave blank to use the built-in smart science coach.</p>
+                <input type="password" id="apiKeyInput" placeholder="sk-..." />
+                <button type="button" class="btn btn-sm btn-secondary" id="saveApiKeyBtn">Save Key</button>
               </div>
             </div>
           </div>
 
           <div class="card chat-window">
-            <div class="chat-messages" id="chatMessages" aria-live="polite">
-              <!-- Initial AI greeting injected by ai-coach.js -->
+            <div class="chat-messages" id="chatMessages">
+              <div class="msg msg-ai">
+                <span class="msg-author">ApexHeight AI</span>
+                Welcome! I have loaded your profile biometrics. Ask me anything about your genetic height range, natural HGH sleep/exercise triggers, or daily nutrition plan.
+              </div>
             </div>
-            <form id="chatForm" class="chat-input-bar">
-              <input type="text" id="chatInput" placeholder="Ask about father's height genes, exercises, sleep, foods, or posture..." autocomplete="off" required />
+            <form class="chat-input-bar" id="chatForm">
+              <input type="text" id="chatInput" placeholder="Ask about your genetics, sleep GH, stretching, or food..." required />
               <button type="submit" class="btn btn-primary">Send</button>
             </form>
           </div>
@@ -1454,18 +1575,18 @@ h1, h2, h3, h4 {
       </div>
     </section>
 
-    <!-- Section 5: Daily Height & Habit Tracker -->
+    <!-- Section 5: Height & Habit Tracker -->
     <section id="tracker" class="section">
       <div class="container">
         <div class="section-head">
-          <span class="step-tag">Step 05 • Progress Log</span>
-          <h2>Morning Height &amp; Daily Habit Tracker</h2>
-          <p>Measure yourself at the same time every morning (right after waking up, back flat against a wall) to track spinal decompression and growth over time.</p>
+          <span class="step-tag">Step 05 • Consistency Log</span>
+          <h2>Monthly Morning Height & Posture Tracker</h2>
+          <p>Measure first thing in the morning against a flat wall (when spinal discs are fully hydrated) to track real trends accurately.</p>
         </div>
 
         <div class="tracker-grid">
           <div class="card log-form-card">
-            <h3>Log Today's Check-In</h3>
+            <h3>Log Today's Measurement</h3>
             <form id="heightLogForm">
               <div class="field">
                 <label for="logDateInput">Date</label>
@@ -1473,28 +1594,22 @@ h1, h2, h3, h4 {
               </div>
               <div class="field">
                 <label for="logHeightInput" id="logHeightLabel">Morning Height (cm)</label>
-                <input type="number" id="logHeightInput" step="0.1" min="100" max="240" value="172.0" required />
+                <input type="number" id="logHeightInput" step="0.1" min="100" max="240" required />
               </div>
-              <div class="field">
-                <label for="logSleepInput">Last Night's Sleep (hrs)</label>
-                <input type="number" id="logSleepInput" step="0.5" min="3" max="13" value="8.0" required />
-              </div>
-              <button type="submit" class="btn btn-primary full-width">Add Check-In</button>
+              <button type="submit" class="btn btn-primary full-width">Add Height Entry</button>
             </form>
             <div class="log-history-wrap">
               <h4>Recent Entries</h4>
-              <ul id="logHistoryList" class="log-history-list"></ul>
+              <ul class="log-history-list" id="logHistoryList"></ul>
             </div>
           </div>
 
           <div class="card chart-card">
             <div class="chart-header">
-              <h3>Height Trend</h3>
-              <span id="chartDeltaBadge" class="status-badge">Log 2+ days to see trend</span>
+              <h3>Height Trend Over Time</h3>
+              <span class="status-badge" id="trendDeltaBadge">Baseline Set</span>
             </div>
-            <div class="chart-container" id="heightChartContainer">
-              <svg id="heightChartSvg" viewBox="0 0 600 240" class="trend-svg" role="img" aria-label="Height progress chart"></svg>
-            </div>
+            <svg id="heightTrendSvg" viewBox="0 0 600 260" class="trend-svg" role="img" aria-label="Height progress chart"></svg>
           </div>
         </div>
       </div>
@@ -1503,1016 +1618,898 @@ h1, h2, h3, h4 {
 
   <footer class="footer">
     <div class="container footer-inner">
-      <p><strong>ApexHeight AI</strong> — Educational wellness, nutrition, posture &amp; natural growth-hormone habit planner. Not a substitute for licensed endocrinology or medical advice.</p>
-      <button type="button" class="btn btn-sm btn-ghost" id="resetDataBtn">Reset Saved Data</button>
+      <p><strong>ApexHeight AI</strong> — Educational growth, posture, and wellness planner.</p>
+      <p>Always consult a licensed physician or pediatric endocrinologist for medical growth evaluations.</p>
     </div>
   </footer>
 
+  <!-- Login / Sign Up Modal -->
+  <div class="modal-backdrop hidden" id="authModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+    <div class="card auth-modal">
+      <button type="button" class="modal-close" id="closeAuthModalBtn" aria-label="Close modal">×</button>
+      <div class="brand" style="margin-bottom: 0.45rem;">
+        <span class="brand-mark">↑</span>
+        <span>ApexHeight <strong>AI</strong></span>
+      </div>
+      <h3 id="authModalTitle">Welcome Back</h3>
+      <p style="margin: 0; font-size: 0.88rem; color: var(--text-muted);">
+        Sign in to save and sync your personal height profile, daily checklist, and tracker logs.
+      </p>
+
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab active" data-auth-tab="login">Log In</button>
+        <button type="button" class="auth-tab" data-auth-tab="signup">Create Account</button>
+      </div>
+
+      <div class="auth-error hidden" id="authErrorBox"></div>
+
+      <!-- Login Form -->
+      <form id="loginForm" class="auth-form">
+        <div class="field">
+          <label for="loginEmail">Email Address</label>
+          <input type="email" id="loginEmail" placeholder="you@example.com" required />
+        </div>
+        <div class="field">
+          <label for="loginPassword">Password</label>
+          <input type="password" id="loginPassword" placeholder="••••••••" minlength="6" required />
+        </div>
+        <button type="submit" class="btn btn-primary full-width">Log In</button>
+      </form>
+
+      <!-- Sign Up Form -->
+      <form id="signupForm" class="auth-form hidden">
+        <div class="field">
+          <label for="signupName">Full Name</label>
+          <input type="text" id="signupName" placeholder="Kirubel Adane" required />
+        </div>
+        <div class="field">
+          <label for="signupEmail">Email Address</label>
+          <input type="email" id="signupEmail" placeholder="you@example.com" required />
+        </div>
+        <div class="field">
+          <label for="signupPassword">Password (min 6 chars)</label>
+          <input type="password" id="signupPassword" placeholder="••••••••" minlength="6" required />
+        </div>
+        <button type="submit" class="btn btn-primary full-width">Create Account</button>
+      </form>
+    </div>
+  </div>
+
   <script>
-// ApexHeight AI Coach Engine
-// Works 100% client-side with user profile context, plus optional live OpenAI-compatible endpoint.
+    // ==========================================
+    // 1. AUTHENTICATION & PER-USER STORAGE
+    // ==========================================
+    const AUTH_USERS_KEY = "apexheight_users_v1";
+    const AUTH_SESSION_KEY = "apexheight_session_v1";
 
-window.ApexAICoach = (function () {
-  function formatLen(cm, unit) {
-    if (unit === "ft") {
-      const totalIn = cm / 2.54;
-      let ft = Math.floor(totalIn / 12);
-      let inches = Math.round((totalIn - ft * 12) * 10) / 10;
-      if (inches >= 12) {
-        ft += 1;
-        inches = 0;
+    function getCurrentUser() {
+      return JSON.parse(localStorage.getItem(AUTH_SESSION_KEY) || "null");
+    }
+
+    function getUserStorageKey(suffix) {
+      const user = getCurrentUser();
+      const scope = user && user.email ? user.email : "guest";
+      return `apexheight_${scope}_${suffix}`;
+    }
+
+    const authBackdrop = document.getElementById("authModalBackdrop");
+    const openLoginBtn = document.getElementById("openLoginBtn");
+    const closeAuthModalBtn = document.getElementById("closeAuthModalBtn");
+    const authTabs = document.querySelectorAll(".auth-tab");
+    const loginForm = document.getElementById("loginForm");
+    const signupForm = document.getElementById("signupForm");
+    const authErrorBox = document.getElementById("authErrorBox");
+    const userAccountPill = document.getElementById("userAccountPill");
+    const userDisplayName = document.getElementById("userDisplayName");
+    const userAvatarInitial = document.getElementById("userAvatarInitial");
+    const logoutBtn = document.getElementById("logoutBtn");
+    const heroSnapshotTitle = document.getElementById("heroSnapshotTitle");
+
+    function showAuthError(msg) {
+      authErrorBox.textContent = msg;
+      authErrorBox.classList.remove("hidden");
+    }
+
+    function clearAuthError() {
+      authErrorBox.textContent = "";
+      authErrorBox.classList.add("hidden");
+    }
+
+    function openAuthModal(mode = "login") {
+      clearAuthError();
+      authBackdrop.classList.remove("hidden");
+      switchAuthTab(mode);
+    }
+
+    function closeAuthModal() {
+      authBackdrop.classList.add("hidden");
+      clearAuthError();
+    }
+
+    function switchAuthTab(tab) {
+      clearAuthError();
+      authTabs.forEach((btn) => btn.classList.toggle("active", btn.dataset.authTab === tab));
+      document.getElementById("authModalTitle").textContent =
+        tab === "login" ? "Welcome Back" : "Create Your Account";
+      loginForm.classList.toggle("hidden", tab !== "login");
+      signupForm.classList.toggle("hidden", tab !== "signup");
+    }
+
+    function updateAuthUI() {
+      const session = getCurrentUser();
+      if (session && session.email) {
+        openLoginBtn.classList.add("hidden");
+        userAccountPill.classList.remove("hidden");
+        userDisplayName.textContent = session.name;
+        userAvatarInitial.textContent = session.name.trim().charAt(0).toUpperCase();
+        heroSnapshotTitle.textContent = `${session.name.split(" ")[0]}'s Live Snapshot`;
+        document.getElementById("profileSavedNote").textContent = `Synced to ${session.email}`;
+      } else {
+        openLoginBtn.classList.remove("hidden");
+        userAccountPill.classList.add("hidden");
+        heroSnapshotTitle.textContent = "Your Live Profile Snapshot";
+        document.getElementById("profileSavedNote").textContent = "Auto-saved to browser (Log in to sync)";
       }
-      return `${ft}'${inches}" (${cm.toFixed(1)} cm)`;
-    }
-    return `${cm.toFixed(1)} cm`;
-  }
-
-  function buildBuiltInReply(question, ctx) {
-    const q = question.toLowerCase();
-    const {
-      profile,
-      targetCm,
-      lowRangeCm,
-      highRangeCm,
-      ghScore,
-      proteinGoal,
-      waterGoal,
-      unit
-    } = ctx;
-
-    const fatherTxt = formatLen(profile.fatherCm, unit);
-    const motherTxt = formatLen(profile.motherCm, unit);
-    const youTxt = formatLen(profile.heightCm, unit);
-    const targetTxt = formatLen(targetCm, unit);
-    const diff = targetCm - profile.heightCm;
-
-    // Medical safety check for exogenous HGH purchasing/usage
-    if (q.includes("buy") || q.includes("inject") || q.includes("pill") || q.includes("supplement") || q.includes("steroid")) {
-      return (
-        `Important Safety Guidance:\n\n` +
-        `• Never buy Human Growth Hormone (HGH) injections, pills, or "growth hormone boosters" from unverified websites. Real medical HGH is a prescription-only hormone managed by a licensed endocrinologist for diagnosed medical deficiencies.\n` +
-        `• In people whose growth plates are already fused, extra HGH will NOT lengthen leg or spine bones and can cause serious side effects (joint pain, swelling, insulin resistance, or abnormal bone thickening).\n\n` +
-        `What DOES work safely for your natural GH (${ghScore}/100 score):\n` +
-        `1. Deep slow-wave sleep (${profile.sleep < 8 ? "aim to increase from " + profile.sleep + "h to 8.5–9h" : "your " + profile.sleep + "h is solid"}).\n` +
-        `2. High-intensity bursts (sprints, jump rope, swimming) + resistance training.\n` +
-        `3. Protein (${proteinGoal}g/day) + Zinc, Magnesium, and Vitamin D3 without late-night sugar spikes.`
-      );
     }
 
-    // Father / mother genes analysis
-    if (q.includes("father") || q.includes("mother") || q.includes("gene") || q.includes("parent") || q.includes("genetic")) {
-      const gapNote =
-        diff > 1.5
-          ? `You are currently ${diff.toFixed(1)} cm below your mid-parental genetic midpoint (${targetTxt}).`
-          : diff < -1.5
-          ? `You are already ${Math.abs(diff).toFixed(1)} cm taller than your mid-parental midpoint (${targetTxt})!`
-          : `You are right around your mid-parental genetic midpoint (${targetTxt}).`;
-
-      const ageAdvice =
-        profile.age <= 18
-          ? `At age ${profile.age}, growth plates are often still active (especially with "${profile.growthTiming}" timing), so consistent 8.5–9.5h sleep, sprints, and ${proteinGoal}g protein/day help you reach the upper half of your ${lowRangeCm.toFixed(0)}–${highRangeCm.toFixed(0)} cm range.`
-          : profile.age <= 22
-          ? `At age ${profile.age}, final vertebral/clavicle growth may still be finishing if you're a late bloomer, and spinal decompression + posture work can add 1–2.5 cm of visible standing height.`
-          : `At age ${profile.age}, long-bone growth plates have typically fused, so your biggest height win comes from fixing forward-neck/pelvic posture and morning spinal decompression (+1–3 cm visual height).`;
-
-      return (
-        `Genetics Breakdown (Father & Mother Genes):\n\n` +
-        `• Father's Height: ${fatherTxt}\n` +
-        `• Mother's Height: ${motherTxt}\n` +
-        `• Your Current Height: ${youTxt}\n` +
-        `• Mid-Parental Genetic Estimate: ${targetTxt} (normal range: ${lowRangeCm.toFixed(1)}–${highRangeCm.toFixed(1)} cm)\n\n` +
-        `${gapNote} ${ageAdvice}`
-      );
-    }
-
-    // Age / Can I still grow taller
-    if (q.includes("age") || q.includes("old") || q.includes("still grow") || q.includes("plate")) {
-      if (profile.age <= 17) {
-        return (
-          `At age ${profile.age}, yes — most people still have active growth plates! Your genetic midpoint is ${targetTxt}.\n\n` +
-          `Focus on your highest-leverage levers:\n` +
-          `1. Sleep 8.5–9.5 hours/night (your largest natural GH pulse happens in the first 90 minutes of deep sleep).\n` +
-          `2. Hit ${proteinGoal}g protein + 1,200 mg calcium daily.\n` +
-          `3. Do 20–25 min of sprints, jump rope, or swimming 4x/week plus daily hanging & cobra stretches.`
-        );
-      }
-      if (profile.age <= 21) {
-        return (
-          `At age ${profile.age}, limb growth plates are usually closing or closed, though the spine can sometimes finish slightly later (especially if you have a "${profile.growthTiming}" family pattern).\n\n` +
-          `Even if bone lengthening is complete, people with "${profile.posture}" posture often reclaim 1.5–3 cm by strengthening the upper back, stretching hip flexors, and decompressing the spine daily.`
-        );
-      }
-      return (
-        `At age ${profile.age}, growth plates in the legs and spine are fused, meaning bones no longer lengthen naturally.\n\n` +
-        `However, you can still look and measure 1–3 cm taller by:\n` +
-        `• Reversing desk slouch (Wall Angels, Thoracic Extensions, Chin Tucks)\n` +
-        `• Daily spinal decompression (Dead Hangs + Cobra Stretch)\n` +
-        `• Staying hydrated (${waterGoal} L/day) to keep intervertebral discs plump and resilient.`
-      );
-    }
-
-    // Today's exact schedule (work + eat)
-    if (q.includes("schedule") || q.includes("today") || q.includes("plan") || q.includes("routine")) {
-      return (
-        `Your Custom Daily Plan (Age ${profile.age}, GH Score ${ghScore}/100):\n\n` +
-        `MORNING (What to Work & Eat):\n` +
-        `• 10 min Decompression: 3×45s Dead Hang + Cobra Stretch + Wall Angels.\n` +
-        `• Breakfast: Eggs/Greek yogurt or tofu scramble + oats + berries (~30–35g protein) + 10 min morning sunlight for Vitamin D.\n\n` +
-        `AFTERNOON (Natural GH Pulse):\n` +
-        `• 25 min Workout: 6×20s sprints or jump rope intervals + bodyweight squats/pull-ups.\n` +
-        `• Lunch: Chicken/salmon/lentils + quinoa + leafy greens + pumpkin seeds (zinc & magnesium).\n\n` +
-        `NIGHT (Protect Deep-Sleep HGH):\n` +
-        `• Finish dinner 2.5–3 hrs before bed (avoid sugary desserts at night so insulin stays low).\n` +
-        `• 10 min Cat-Cow + Hip Flexor stretch, dark cool room, target 8.5+ hrs sleep.`
-      );
-    }
-
-    // Natural HGH optimization
-    if (q.includes("hormone") || q.includes("hgh") || q.includes("gh") || q.includes("boost")) {
-      const sleepTip =
-        profile.sleep < 8
-          ? `Your sleep is currently ${profile.sleep} hrs — raising this to 8.5+ hrs is your #1 fastest natural HGH boost.`
-          : `Your ${profile.sleep} hrs of sleep is a strong foundation for nocturnal GH release.`;
-
-      return (
-        `How to Maximize Natural Growth Hormone (HGH):\n\n` +
-        `1. Deep Slow-Wave Sleep: ~70%+ of daily GH is secreted during deep sleep. ${sleepTip}\n` +
-        `2. High-Intensity Interval Exercise: Short all-out sprints, jump rope, or heavy compound lifts trigger natural exercise-induced GH pulses.\n` +
-        `3. Low-Insulin Bedtime Window: Avoid high-sugar snacks 2–3 hours before sleep (elevated insulin blunts the nighttime GH spike).\n` +
-        `4. Amino Acids & Micronutrients: Prioritize arginine-rich foods (eggs, poultry, fish, pumpkin seeds, chickpeas) plus zinc and vitamin D3.`
-      );
-    }
-
-    // What to eat / tonight
-    if (q.includes("eat") || q.includes("food") || q.includes("diet") || q.includes("tonight") || q.includes("meal")) {
-      return (
-        `Daily Nutrition Targets for You (${profile.weightKg} kg):\n` +
-        `• Protein: ~${proteinGoal} g/day (supports IGF-1 and tissue repair)\n` +
-        `• Water: ${waterGoal} L/day (keeps spinal discs hydrated)\n\n` +
-        `Best Daily Foods:\n` +
-        `• Protein + Arginine: Eggs, chicken breast, wild salmon, Greek yogurt, lentils, pumpkin seeds\n` +
-        `• Bone Matrix (Calcium + D3 + K2): Fortified dairy or calcium-set tofu, sardines, spinach, broccoli, sunlight\n` +
-        `• Tonight before bed: Keep it light and low-sugar (e.g., plain Greek yogurt with chia seeds or a handful of almonds) at least 2 hours before sleep.`
-      );
-    }
-
-    // Workout / posture
-    if (q.includes("work") || q.includes("exercise") || q.includes("stretch") || q.includes("posture") || q.includes("hang")) {
-      return (
-        `Best Daily Exercises for Height & Posture:\n\n` +
-        `1. Dead Hang (3 × 30–60s): Gently decompresses spinal discs after sitting.\n` +
-        `2. Cobra Stretch & Cat-Cow (2 × 45s): Opens anterior chest and restores thoracic mobility.\n` +
-        `3. Wall Angels & Chin Tucks (3 × 12 reps): Reverses forward head posture (often adds 1–2 cm instantly when standing).\n` +
-        `4. Sprint Intervals / Jump Rope / Swimming (20 min, 4x/wk): Boosts natural pulsatile HGH and bone loading.`
-      );
-    }
-
-    // Default helpful summary
-    return (
-      `Here's your personalized snapshot based on your profile:\n\n` +
-      `• Your Height: ${youTxt} | Father: ${fatherTxt} | Mother: ${motherTxt}\n` +
-      `• Mid-Parental Target: ${targetTxt} | Natural GH Score: ${ghScore}/100\n\n` +
-      `Ask me specifically about:\n` +
-      `• "Analyze my father's genes vs my height"\n` +
-      `• "Build my exact schedule for today"\n` +
-      `• "What should I eat tonight?"\n` +
-      `• "How do I boost growth hormone naturally?"`
-    );
-  }
-
-  async function askLiveLLM(question, ctx, apiConfig) {
-    const systemPrompt =
-      `You are ApexHeight AI, an evidence-based height, posture, nutrition, and natural growth hormone wellness coach. ` +
-      `User profile: Age ${ctx.profile.age}, Sex ${ctx.profile.sex}, Weight ${ctx.profile.weightKg}kg, Height ${ctx.profile.heightCm}cm, ` +
-      `Father ${ctx.profile.fatherCm}cm, Mother ${ctx.profile.motherCm}cm, Mid-parental estimate ${ctx.targetCm.toFixed(1)}cm, ` +
-      `Sleep ${ctx.profile.sleep}h, Activity ${ctx.profile.activity}, Posture ${ctx.profile.posture}, GH Score ${ctx.ghScore}/100. ` +
-      `Be practical, concise, encouraging, and medically honest: never recommend buying unprescribed HGH.`;
-
-    const base = (apiConfig.baseUrl || "https://api.openai.com/v1").replace(/\/+$/, "");
-    const res = await fetch(`${base}/chat/completions`, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${apiConfig.apiKey}`
-      },
-      body: JSON.stringify({
-        model: apiConfig.model || "gpt-4o-mini",
-        messages: [
-          { role: "system", content: systemPrompt },
-          { role: "user", content: question }
-        ],
-        temperature: 0.6,
-        max_tokens: 450
-      })
+    openLoginBtn.addEventListener("click", () => openAuthModal("login"));
+    closeAuthModalBtn.addEventListener("click", closeAuthModal);
+    authBackdrop.addEventListener("click", (e) => {
+      if (e.target === authBackdrop) closeAuthModal();
     });
 
-    if (!res.ok) {
-      throw new Error(`API error (${res.status})`);
-    }
-    const data = await res.json();
-    return data.choices?.[0]?.message?.content?.trim() || buildBuiltInReply(question, ctx);
-  }
+    authTabs.forEach((btn) => {
+      btn.addEventListener("click", () => switchAuthTab(btn.dataset.authTab));
+    });
 
-  async function generateReply(question, ctx, apiConfig) {
-    if (apiConfig && apiConfig.apiKey && apiConfig.apiKey.trim().length > 8) {
-      try {
-        return await askLiveLLM(question, ctx, apiConfig);
-      } catch (err) {
-        return buildBuiltInReply(question, ctx) + `\n\n(Note: Live API fallback used — ${err.message})`;
+    signupForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("signupName").value.trim();
+      const email = document.getElementById("signupEmail").value.trim().toLowerCase();
+      const password = document.getElementById("signupPassword").value;
+
+      const users = JSON.parse(localStorage.getItem(AUTH_USERS_KEY) || "{}");
+      if (users[email]) {
+        showAuthError("An account with this email already exists. Please log in.");
+        return;
       }
-    }
-    return buildBuiltInReply(question, ctx);
-  }
 
-  return { generateReply };
-})();
+      users[email] = { name, email, password };
+      localStorage.setItem(AUTH_USERS_KEY, JSON.stringify(users));
+      localStorage.setItem(AUTH_SESSION_KEY, JSON.stringify({ name, email }));
+      signupForm.reset();
+      closeAuthModal();
+      updateAuthUI();
+      loadAllUserData();
+    });
 
-  </script>
-  <script>
-(function () {
-  const STORAGE_KEY = "apexheight_state_v1";
+    loginForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const email = document.getElementById("loginEmail").value.trim().toLowerCase();
+      const password = document.getElementById("loginPassword").value;
 
-  const DEFAULT_STATE = {
-    unit: "cm",
-    diet: "balanced",
-    profile: {
+      const users = JSON.parse(localStorage.getItem(AUTH_USERS_KEY) || "{}");
+      const user = users[email];
+      if (!user || user.password !== password) {
+        showAuthError("Invalid email or password.");
+        return;
+      }
+
+      localStorage.setItem(AUTH_SESSION_KEY, JSON.stringify({ name: user.name, email: user.email }));
+      loginForm.reset();
+      closeAuthModal();
+      updateAuthUI();
+      loadAllUserData();
+    });
+
+    logoutBtn.addEventListener("click", () => {
+      localStorage.removeItem(AUTH_SESSION_KEY);
+      updateAuthUI();
+      loadAllUserData();
+    });
+
+    // ==========================================
+    // 2. CORE APP DATA & STATE
+    // ==========================================
+    let currentUnit = "cm";
+    let currentDiet = "balanced";
+
+    const DEFAULT_PROFILE = {
       age: 17,
       sex: "male",
-      weightKg: 62,
+      weight: 62,
       growthTiming: "average",
-      heightCm: 172,
+      yourCm: 172,
       fatherCm: 180,
       motherCm: 164,
       sleep: 7.5,
       activity: "moderate",
       posture: "average"
-    },
-    completedTasks: {},
-    completedMeals: {},
-    logs: [
-      { date: offsetDate(-6), heightCm: 171.6, sleep: 7.5 },
-      { date: offsetDate(-3), heightCm: 171.8, sleep: 8.0 },
-      { date: offsetDate(0), heightCm: 172.0, sleep: 8.5 }
-    ]
-  };
-
-  function offsetDate(days) {
-    const d = new Date();
-    d.setDate(d.getDate() + days);
-    return d.toISOString().slice(0, 10);
-  }
-
-  function loadState() {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (!raw) return structuredClone(DEFAULT_STATE);
-      const parsed = JSON.parse(raw);
-      return {
-        ...structuredClone(DEFAULT_STATE),
-        ...parsed,
-        profile: { ...DEFAULT_STATE.profile, ...(parsed.profile || {}) }
-      };
-    } catch {
-      return structuredClone(DEFAULT_STATE);
-    }
-  }
-
-  let state = loadState();
-
-  function saveState() {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-  }
-
-  // --- Unit Helpers ---
-  function cmToFtIn(cm) {
-    const totalIn = cm / 2.54;
-    let ft = Math.floor(totalIn / 12);
-    let inches = Math.round((totalIn - ft * 12) * 2) / 2;
-    if (inches >= 12) {
-      ft += 1;
-      inches = 0;
-    }
-    return { ft, inches };
-  }
-
-  function ftInToCm(ft, inches) {
-    return Math.round(((Number(ft) || 0) * 12 + (Number(inches) || 0)) * 2.54 * 10) / 10;
-  }
-
-  function formatHeight(cm) {
-    if (state.unit === "ft") {
-      const { ft, inches } = cmToFtIn(cm);
-      return `${ft}'${inches}"`;
-    }
-    return `${cm.toFixed(1).replace(/\.0$/, "")} cm`;
-  }
-
-  // --- Core Calculations ---
-  function computeAnalysis() {
-    const p = state.profile;
-    const sexOffset = p.sex === "male" ? 13 : -13;
-    const targetCm = (p.fatherCm + p.motherCm + sexOffset) / 2;
-    const lowRangeCm = targetCm - 8.5;
-    const highRangeCm = targetCm + 8.5;
-
-    // Natural GH & Posture Readiness Score (0-100)
-    let score = 40;
-    if (p.sleep >= 8.5) score += 28;
-    else if (p.sleep >= 7.5) score += 21;
-    else if (p.sleep >= 6.5) score += 12;
-    else score += 4;
-
-    if (p.activity === "high") score += 20;
-    else if (p.activity === "moderate") score += 15;
-    else score += 6;
-
-    if (p.posture === "upright") score += 12;
-    else if (p.posture === "average") score += 7;
-    else score += 2;
-
-    const ghScore = Math.min(100, Math.max(15, Math.round(score)));
-
-    // Growth Phase
-    let phaseLabel = "Active Growth Window";
-    let postureGainText = "+1–2 cm";
-    if (p.age >= 23) {
-      phaseLabel = "Posture & Decompression";
-      postureGainText = p.posture === "slouched" ? "+2–3 cm" : "+1–2 cm";
-    } else if (p.age >= 19) {
-      phaseLabel = p.growthTiming === "late" ? "Late Plate Window" : "Final Spine & Posture";
-      postureGainText = "+1.5–2.5 cm";
-    }
-
-    const proteinMultiplier = p.activity === "high" ? 1.9 : p.activity === "moderate" ? 1.65 : 1.4;
-    const proteinGoal = Math.round(p.weightKg * proteinMultiplier);
-    const waterGoal = (Math.max(1.8, p.weightKg * 0.038 + (p.activity === "high" ? 0.5 : 0.2))).toFixed(1);
-    const calciumGoal = p.age <= 18 ? "1,300 mg" : "1,000–1,200 mg";
-
-    return {
-      profile: p,
-      targetCm,
-      lowRangeCm,
-      highRangeCm,
-      ghScore,
-      phaseLabel,
-      postureGainText,
-      proteinGoal,
-      waterGoal,
-      calciumGoal,
-      unit: state.unit
-    };
-  }
-
-  // --- Routine & Meal Data ---
-  const WORKOUT_DATA = {
-    morning: [
-      { id: "m1", name: "Bar Dead Hang", meta: "3 sets × 45 sec • Decompresses spine", seconds: 45 },
-      { id: "m2", name: "Cobra Stretch", meta: "3 sets × 30 sec • Opens chest & lower back", seconds: 30 },
-      { id: "m3", name: "Wall Angels + Chin Tucks", meta: "3 × 12 reps • Fixes forward neck slouch", seconds: 40 },
-      { id: "m4", name: "Morning Sunlight Walk", meta: "10 min • Triggers Vitamin D & circadian rhythm", seconds: 600 }
-    ],
-    afternoon: [
-      { id: "a1", name: "HIIT Sprints or Jump Rope", meta: "8 × 20s fast / 40s rest • Natural HGH pulse", seconds: 20 },
-      { id: "a2", name: "Bodyweight Squats & Lunges", meta: "3 × 15 reps • Bone-loading stimulus", seconds: 60 },
-      { id: "a3", name: "Pull-Ups / Inverted Rows", meta: "3 × max clean reps • Upper-back posture", seconds: 45 },
-      { id: "a4", name: "Swimming or Cycling Cooldown", meta: "10–15 min • Full-body low-impact extension", seconds: 600 }
-    ],
-    night: [
-      { id: "n1", name: "Cat-Cow Thoracic Mobility", meta: "2 sets × 45 sec • Releases daily spinal load", seconds: 45 },
-      { id: "n2", name: "Kneeling Hip Flexor Stretch", meta: "2 × 30 sec/side • Corrects anterior pelvic tilt", seconds: 30 },
-      { id: "n3", name: "Zero Screens & Cool Dark Room", meta: "45 min pre-bed • Protects deep-sleep GH surge", seconds: 60 },
-      { id: "n4", name: "Sleep Back-Aligned (8.5+ hrs)", meta: "Thin pillow under neck • Maximum nocturnal HGH", seconds: 0 }
-    ]
-  };
-
-  const MEAL_PLANS = {
-    balanced: [
-      {
-        id: "meal1",
-        slot: "Breakfast • 8:00 AM",
-        title: "3 Eggs, Oats & Berry Bowl",
-        desc: "3 whole eggs scrambled with spinach, rolled oats cooked in fortified milk, blueberries, and 1 tbsp chia seeds.",
-        tags: ["~32g Protein", "Vitamin D & Choline", "Slow Carbs"]
-      },
-      {
-        id: "meal2",
-        slot: "Lunch • 1:00 PM",
-        title: "Grilled Chicken / Salmon Quinoa Plate",
-        desc: "150g chicken breast or wild salmon, 1 cup cooked quinoa, steamed broccoli, bell peppers, and olive oil.",
-        tags: ["~42g Protein", "L-Arginine", "Calcium + K2"]
-      },
-      {
-        id: "meal3",
-        slot: "Afternoon Fuel • 4:30 PM",
-        title: "Greek Yogurt & Pumpkin Seed Crunch",
-        desc: "200g plain Greek yogurt with 25g roasted pumpkin seeds, banana slices, and a pinch of cinnamon.",
-        tags: ["~24g Protein", "Zinc & Magnesium", "Pre-Workout"]
-      },
-      {
-        id: "meal4",
-        slot: "Dinner • 7:30 PM (2.5h Pre-Sleep)",
-        title: "Lean Beef or Fish, Sweet Potato & Greens",
-        desc: "High-protein dinner with sautéed kale and sweet potato. Skip sugary desserts at night so insulin stays low before sleep.",
-        tags: ["~35g Protein", "Low Night Insulin", "Iron + Zinc"]
-      }
-    ],
-    vegetarian: [
-      {
-        id: "meal1",
-        slot: "Breakfast • 8:00 AM",
-        title: "Paneer/Tofu Scramble & Fortified Milk Oats",
-        desc: "120g crumbled paneer or calcium-set tofu with turmeric & spinach, plus oats and walnuts.",
-        tags: ["~30g Protein", "Calcium", "Omega-3"]
-      },
-      {
-        id: "meal2",
-        slot: "Lunch • 1:00 PM",
-        title: "Lentil, Chickpea & Quinoa Power Bowl",
-        desc: "1.5 cups cooked red lentils & chickpeas over quinoa with broccoli, sesame seeds (tahini), and lemon.",
-        tags: ["~34g Protein", "L-Arginine", "Zinc + Iron"]
-      },
-      {
-        id: "meal3",
-        slot: "Afternoon Fuel • 4:30 PM",
-        title: "Greek Yogurt Smoothie & Pumpkin Seeds",
-        desc: "200g Greek yogurt blended with berries, hemp hearts, and 2 tbsp pumpkin seeds.",
-        tags: ["~28g Protein", "Magnesium", "Vitamin B12"]
-      },
-      {
-        id: "meal4",
-        slot: "Dinner • 7:30 PM (2.5h Pre-Sleep)",
-        title: "Edamame Stir-Fry & Cottage Cheese",
-        desc: "Shelled edamame, bok choy, mushrooms, and 100g low-fat cottage cheese (casein supports overnight recovery).",
-        tags: ["~32g Protein", "Slow Casein", "Low Night Sugar"]
-      }
-    ],
-    dairyfree: [
-      {
-        id: "meal1",
-        slot: "Breakfast • 8:00 AM",
-        title: "Eggs, Avocado & Fortified Soy/Almond Oats",
-        desc: "3 eggs with avocado on whole-grain toast plus oats made with calcium- & Vitamin D-fortified soy milk.",
-        tags: ["~30g Protein", "Fortified Ca + D3", "Healthy Fats"]
-      },
-      {
-        id: "meal2",
-        slot: "Lunch • 1:00 PM",
-        title: "Sardine/Salmon, White Bean & Greens Salad",
-        desc: "150g salmon or canned sardines (bone-in for high calcium!), white beans, arugula, and olive oil.",
-        tags: ["~40g Protein", "High Calcium", "Vitamin D3"]
-      },
-      {
-        id: "meal3",
-        slot: "Afternoon Fuel • 4:30 PM",
-        title: "Plant Protein Shake & Pumpkin Seeds",
-        desc: "Pea/rice protein isolate shake in fortified soy milk with 30g pumpkin seeds and almonds.",
-        tags: ["~30g Protein", "Zinc & Arginine", "Dairy-Free"]
-      },
-      {
-        id: "meal4",
-        slot: "Dinner • 7:30 PM (2.5h Pre-Sleep)",
-        title: "Turkey / Tofu Stir-Fry with Broccoli & Sesame",
-        desc: "150g turkey breast or extra-firm calcium-set tofu, broccoli, sesame seeds, and brown rice.",
-        tags: ["~36g Protein", "Calcium + K2", "Low Night Sugar"]
-      }
-    ]
-  };
-
-  // --- DOM References ---
-  const unitButtons = document.querySelectorAll(".unit-btn");
-  const dietButtons = document.querySelectorAll(".filter-btn");
-  const cmInputsGroup = document.getElementById("cmInputsGroup");
-  const ftInputsGroup = document.getElementById("ftInputsGroup");
-  const profileForm = document.getElementById("profileForm");
-
-  function syncFormFromState() {
-    const p = state.profile;
-    document.getElementById("ageInput").value = p.age;
-    document.getElementById("sexSelect").value = p.sex;
-    document.getElementById("weightInput").value = p.weightKg;
-    document.getElementById("growthTimingSelect").value = p.growthTiming;
-    document.getElementById("sleepInput").value = p.sleep;
-    document.getElementById("activitySelect").value = p.activity;
-    document.getElementById("postureSelect").value = p.posture;
-
-    document.getElementById("yourHeightCm").value = p.heightCm;
-    document.getElementById("fatherHeightCm").value = p.fatherCm;
-    document.getElementById("motherHeightCm").value = p.motherCm;
-
-    const y = cmToFtIn(p.heightCm);
-    const f = cmToFtIn(p.fatherCm);
-    const m = cmToFtIn(p.motherCm);
-    document.getElementById("yourHeightFt").value = y.ft;
-    document.getElementById("yourHeightIn").value = y.inches;
-    document.getElementById("fatherHeightFt").value = f.ft;
-    document.getElementById("fatherHeightIn").value = f.inches;
-    document.getElementById("motherHeightFt").value = m.ft;
-    document.getElementById("motherHeightIn").value = m.inches;
-
-    unitButtons.forEach((b) => b.classList.toggle("active", b.dataset.unit === state.unit));
-    cmInputsGroup.classList.toggle("hidden", state.unit !== "cm");
-    ftInputsGroup.classList.toggle("hidden", state.unit !== "ft");
-
-    dietButtons.forEach((b) => b.classList.toggle("active", b.dataset.diet === state.diet));
-
-    const logHeightLabel = document.getElementById("logHeightLabel");
-    const logHeightInput = document.getElementById("logHeightInput");
-    logHeightLabel.textContent = state.unit === "cm" ? "Morning Height (cm)" : "Morning Height (inches total, e.g. 68.5)";
-    logHeightInput.value =
-      state.unit === "cm" ? p.heightCm.toFixed(1) : (p.heightCm / 2.54).toFixed(1);
-    logHeightInput.min = state.unit === "cm" ? "100" : "40";
-    logHeightInput.max = state.unit === "cm" ? "240" : "95";
-
-    const logDateInput = document.getElementById("logDateInput");
-    if (!logDateInput.value) {
-      logDateInput.value = offsetDate(0);
-    }
-  }
-
-  function readFormIntoState() {
-    const p = state.profile;
-    p.age = Math.max(8, Math.min(70, Number(document.getElementById("ageInput").value) || 17));
-    p.sex = document.getElementById("sexSelect").value;
-    p.weightKg = Math.max(25, Math.min(200, Number(document.getElementById("weightInput").value) || 62));
-    p.growthTiming = document.getElementById("growthTimingSelect").value;
-    p.sleep = Math.max(4, Math.min(12, Number(document.getElementById("sleepInput").value) || 7.5));
-    p.activity = document.getElementById("activitySelect").value;
-    p.posture = document.getElementById("postureSelect").value;
-
-    if (state.unit === "cm") {
-      p.heightCm = Number(document.getElementById("yourHeightCm").value) || 172;
-      p.fatherCm = Number(document.getElementById("fatherHeightCm").value) || 180;
-      p.motherCm = Number(document.getElementById("motherHeightCm").value) || 164;
-    } else {
-      p.heightCm = ftInToCm(
-        document.getElementById("yourHeightFt").value,
-        document.getElementById("yourHeightIn").value
-      );
-      p.fatherCm = ftInToCm(
-        document.getElementById("fatherHeightFt").value,
-        document.getElementById("fatherHeightIn").value
-      );
-      p.motherCm = ftInToCm(
-        document.getElementById("motherHeightFt").value,
-        document.getElementById("motherHeightIn").value
-      );
-    }
-    saveState();
-  }
-
-  // --- Rendering ---
-  function renderDashboard() {
-    const a = computeAnalysis();
-    const p = a.profile;
-
-    // Hero Snapshot
-    document.getElementById("heroPhaseBadge").textContent = a.phaseLabel;
-    document.getElementById("heroCurrentHeight").textContent = formatHeight(p.heightCm);
-    document.getElementById("heroGeneticTarget").textContent = formatHeight(a.targetCm);
-    document.getElementById("heroGhScore").textContent = `${a.ghScore} / 100`;
-    document.getElementById("pillarSleep").textContent = `${p.sleep} hrs`;
-    document.getElementById("pillarProtein").textContent = `${a.proteinGoal} g/day`;
-    document.getElementById("pillarPosture").textContent = a.postureGainText;
-
-    // Results Card
-    document.getElementById("targetHeightDisplay").textContent = formatHeight(a.targetCm);
-    document.getElementById("targetRangeDisplay").textContent =
-      `Expected genetic range: ${formatHeight(a.lowRangeCm)} – ${formatHeight(a.highRangeCm)}`;
-    document.getElementById("ghScoreValue").textContent = a.ghScore;
-
-    // SVG Ring progress (circumference = 2 * pi * 50 = 314.16)
-    const ring = document.getElementById("scoreRingFill");
-    const offset = 314.16 * (1 - a.ghScore / 100);
-    ring.style.strokeDashoffset = offset.toFixed(1);
-
-    // Height Bar Markers
-    const minBar = Math.min(p.heightCm, a.lowRangeCm) - 6;
-    const maxBar = Math.max(p.heightCm, p.fatherCm, a.highRangeCm) + 6;
-    const span = Math.max(20, maxBar - minBar);
-    const pct = (val) => Math.max(2, Math.min(98, ((val - minBar) / span) * 100));
-
-    document.getElementById("barYouLabel").textContent = formatHeight(p.heightCm);
-    document.getElementById("barFatherLabel").textContent = formatHeight(p.fatherCm);
-    document.getElementById("barTargetLabel").textContent = formatHeight(a.targetCm);
-
-    const rangeBand = document.getElementById("geneticRangeBand");
-    const leftPct = pct(a.lowRangeCm);
-    const rightPct = pct(a.highRangeCm);
-    rangeBand.style.left = `${leftPct}%`;
-    rangeBand.style.width = `${Math.max(4, rightPct - leftPct)}%`;
-
-    document.getElementById("markerYou").style.left = `${pct(p.heightCm)}%`;
-    document.getElementById("markerTarget").style.left = `${pct(a.targetCm)}%`;
-
-    // Insights
-    const diff = a.targetCm - p.heightCm;
-    const fatherInsight =
-      p.fatherCm >= 178
-        ? `Strong paternal height gene (${formatHeight(p.fatherCm)}) lifts your mid-parental estimate to ${formatHeight(a.targetCm)}.`
-        : `Your father's height (${formatHeight(p.fatherCm)}) and mother's height (${formatHeight(p.motherCm)}) place your genetic midpoint at ${formatHeight(a.targetCm)}.`;
-
-    const growthWindowInsight =
-      p.age <= 18
-        ? `Age ${p.age} (${p.growthTiming} pattern): Growth plates are typically still open. Remaining gap to midpoint: ${diff > 0 ? "+" + diff.toFixed(1) + " cm" : "already at/above target"}.`
-        : p.age <= 22
-        ? `Age ${p.age}: Late growth window. Combine deep sleep + sprints with spinal decompression to maximize final centimeters.`
-        : `Age ${p.age}: Long bones are fused, so focus on reclaiming ${a.postureGainText} via posture alignment & spinal decompression.`;
-
-    const sleepInsight =
-      p.sleep < 8
-        ? `Sleep opportunity: Increasing sleep from ${p.sleep}h to 8.5–9h is the fastest way to boost your nocturnal natural GH pulse.`
-        : `Great sleep habit (${p.sleep}h) — this strongly supports deep-sleep natural GH release.`;
-
-    document.getElementById("geneticInsights").innerHTML = [
-      fatherInsight,
-      growthWindowInsight,
-      sleepInsight
-    ]
-      .map((txt) => `<div class="insight-item">${txt}</div>`)
-      .join("");
-
-    // Nutrition Targets
-    document.getElementById("targetProtein").textContent = `${a.proteinGoal}g`;
-    document.getElementById("targetCalcium").textContent = a.calciumGoal;
-    document.getElementById("targetVitD").textContent = p.age <= 18 ? "1,000–1,500 IU" : "1,500–2,000 IU";
-    document.getElementById("targetWater").textContent = `${a.waterGoal} L`;
-
-    updateChecklistProgress();
-  }
-
-  function renderWorkouts() {
-    const map = {
-      morningWorkList: WORKOUT_DATA.morning,
-      afternoonWorkList: WORKOUT_DATA.afternoon,
-      nightWorkList: WORKOUT_DATA.night
     };
 
-    Object.entries(map).forEach(([elId, items]) => {
-      const ul = document.getElementById(elId);
-      ul.innerHTML = items
-        .map((item) => {
-          const checked = !!state.completedTasks[item.id];
-          const timerBtn =
-            item.seconds > 0
-              ? `<button type="button" class="timer-trigger" data-seconds="${item.seconds}" data-name="${item.name}">⏱ ${item.seconds}s</button>`
-              : "";
+    let profile = { ...DEFAULT_PROFILE };
+    let completedTasks = {};
+    let heightLogs = [];
+
+    const WORKOUT_ROUTINES = {
+      morning: [
+        { id: "m1", title: "Bar Dead Hang", meta: "3 sets × 30–45s • Spinal disc decompression", seconds: 45 },
+        { id: "m2", title: "Cat-Cow Thoracic Mobility", meta: "12 slow reps • Lubricates spinal joints", seconds: 60 },
+        { id: "m3", title: "Wall Angels & Chin Tucks", meta: "2 sets × 12 reps • Fixes forward-head posture", seconds: 50 }
+      ],
+      afternoon: [
+        { id: "a1", title: "HIIT Hill / Flat Sprints", meta: "6 × 20s max effort • Strongest exercise HGH stimulus", seconds: 20 },
+        { id: "a2", title: "Jump Rope / Basketball Bounds", meta: "3 × 60s • High-impact bone loading", seconds: 60 },
+        { id: "a3", title: "Deep Bulgarian Split Squats", meta: "3 × 10/leg • Hip flexor lengthening + hormone drive", seconds: 45 }
+      ],
+      night: [
+        { id: "n1", title: "Cobra Stretch (Bhujangasana)", meta: "3 × 30s • Opens anterior spine & chest", seconds: 30 },
+        { id: "n2", title: "90/90 Hip Flexor & Hamstring Stretch", meta: "45s per side • Eliminates pelvic tilt height loss", seconds: 45 },
+        { id: "n3", title: "Dark Room + Cool Temp Wind-Down", meta: "No screens 45m pre-bed • Maximizes deep-wave HGH", seconds: 60 }
+      ]
+    };
+
+    const MEAL_PLANS = {
+      balanced: [
+        {
+          id: "meal1",
+          slot: "Breakfast • Bone & IGF-1 Kickstart",
+          title: "3 Pasture Eggs + Greek Yogurt & Oats",
+          desc: "Complete leucine-rich amino acids, vitamin D3, and calcium to activate morning protein synthesis.",
+          tags: ["34g Protein", "420mg Calcium", "Vitamin D3"]
+        },
+        {
+          id: "meal2",
+          slot: "Lunch • Arginine & Zinc",
+          title: "Grilled Chicken Breast, Quinoa & Spinach",
+          desc: "High L-arginine and zinc support pituitary hormone signaling and collagen matrix formation.",
+          tags: ["42g Protein", "Zinc", "Magnesium"]
+        },
+        {
+          id: "meal3",
+          slot: "Afternoon Fuel • Post-Workout",
+          title: "Pumpkin Seeds, Banana & Whey/Milk Shake",
+          desc: "Replenishes glycogen rapidly after sprint training while supplying bone-critical minerals.",
+          tags: ["28g Protein", "Potassium", "Zinc"]
+        },
+        {
+          id: "meal4",
+          slot: "Dinner (3h Pre-Bed) • Low-Insulin GH Prep",
+          title: "Wild Salmon, Broccoli & Roasted Sweet Potato",
+          desc: "Omega-3s + vitamin K2/D3 without late-night refined sugar so sleep HGH surges freely.",
+          tags: ["36g Protein", "Omega-3", "Vitamin K"]
+        }
+      ],
+      vegetarian: [
+        {
+          id: "meal1",
+          slot: "Breakfast • Bone & IGF-1 Kickstart",
+          title: "Greek Yogurt Bowl, Chia Seeds & Eggs",
+          desc: "Bioavailable dairy calcium paired with complete egg protein and omega-3 ALA.",
+          tags: ["32g Protein", "510mg Calcium", "Vitamin D3"]
+        },
+        {
+          id: "meal2",
+          slot: "Lunch • Arginine & Zinc",
+          title: "Lentil, Chickpea & Paneer Power Bowl",
+          desc: "Legumes provide abundant L-arginine while paneer delivers slow-digesting casein and calcium.",
+          tags: ["36g Protein", "L-Arginine", "Calcium"]
+        },
+        {
+          id: "meal3",
+          slot: "Afternoon Fuel • Post-Workout",
+          title: "Roasted Pumpkin Seeds, Almonds & Kefir",
+          desc: "Dense plant zinc and magnesium for neuromuscular recovery and deep sleep architecture.",
+          tags: ["24g Protein", "Zinc", "Magnesium"]
+        },
+        {
+          id: "meal4",
+          slot: "Dinner (3h Pre-Bed) • Low-Insulin GH Prep",
+          title: "Tofu & Tempeh Stir-Fry with Bok Choy",
+          desc: "Calcium-set tofu and bok choy deliver high absorbable calcium with minimal insulin spike.",
+          tags: ["34g Protein", "450mg Calcium", "Iron"]
+        }
+      ],
+      dairyfree: [
+        {
+          id: "meal1",
+          slot: "Breakfast • Bone & IGF-1 Kickstart",
+          title: "4 Whole Eggs, Avocado & Fortified Oat Milk",
+          desc: "Egg yolks supply natural vitamin D3 and choline alongside calcium-fortified oat milk.",
+          tags: ["28g Protein", "400mg Calcium", "Vitamin D3"]
+        },
+        {
+          id: "meal2",
+          slot: "Lunch • Arginine & Zinc",
+          title: "Grass-Fed Beef or Turkey, Brown Rice & Kale",
+          desc: "Rich in bioavailable zinc, iron, and collagen precursors essential for growth plate cartilage.",
+          tags: ["44g Protein", "High Zinc", "Vitamin K"]
+        },
+        {
+          id: "meal3",
+          slot: "Afternoon Fuel • Post-Workout",
+          title: "Sardines on Sourdough or Pea Protein Smoothie",
+          desc: "Bone-in sardines are one of nature's richest non-dairy sources of calcium and vitamin D.",
+          tags: ["30g Protein", "380mg Calcium", "Omega-3"]
+        },
+        {
+          id: "meal4",
+          slot: "Dinner (3h Pre-Bed) • Low-Insulin GH Prep",
+          title: "Baked Cod, Edamame & Asparagus",
+          desc: "Lean marine protein with high arginine content and gentle glycemic load before sleep.",
+          tags: ["38g Protein", "L-Arginine", "Magnesium"]
+        }
+      ]
+    };
+
+    // ==========================================
+    // 3. UNIT CONVERSION & GENETICS CALCULATIONS
+    // ==========================================
+    function formatHeight(cm) {
+      if (currentUnit === "cm") {
+        return `${Number(cm).toFixed(1).replace(/\.0$/, "")} cm`;
+      }
+      const totalInches = cm / 2.54;
+      const feet = Math.floor(totalInches / 12);
+      const inches = (totalInches % 12).toFixed(1).replace(/\.0$/, "");
+      return `${feet}'${inches}"`;
+    }
+
+    function ftInToCm(ft, inches) {
+      return (Number(ft) * 12 + Number(inches)) * 2.54;
+    }
+
+    function cmToFtIn(cm) {
+      const totalInches = cm / 2.54;
+      const ft = Math.floor(totalInches / 12);
+      const inches = +(totalInches % 12).toFixed(1);
+      return { ft, inches };
+    }
+
+    function syncInputsFromProfile() {
+      document.getElementById("ageInput").value = profile.age;
+      document.getElementById("sexSelect").value = profile.sex;
+      document.getElementById("weightInput").value = profile.weight;
+      document.getElementById("growthTimingSelect").value = profile.growthTiming;
+      document.getElementById("sleepInput").value = profile.sleep;
+      document.getElementById("activitySelect").value = profile.activity;
+      document.getElementById("postureSelect").value = profile.posture;
+
+      document.getElementById("yourHeightCm").value = profile.yourCm;
+      document.getElementById("fatherHeightCm").value = profile.fatherCm;
+      document.getElementById("motherHeightCm").value = profile.motherCm;
+
+      const y = cmToFtIn(profile.yourCm);
+      const f = cmToFtIn(profile.fatherCm);
+      const m = cmToFtIn(profile.motherCm);
+      document.getElementById("yourHeightFt").value = y.ft;
+      document.getElementById("yourHeightIn").value = y.inches;
+      document.getElementById("fatherHeightFt").value = f.ft;
+      document.getElementById("fatherHeightIn").value = f.inches;
+      document.getElementById("motherHeightFt").value = m.ft;
+      document.getElementById("motherHeightIn").value = m.inches;
+    }
+
+    function readProfileFromForm() {
+      profile.age = Number(document.getElementById("ageInput").value) || 17;
+      profile.sex = document.getElementById("sexSelect").value;
+      profile.weight = Number(document.getElementById("weightInput").value) || 62;
+      profile.growthTiming = document.getElementById("growthTimingSelect").value;
+      profile.sleep = Number(document.getElementById("sleepInput").value) || 7.5;
+      profile.activity = document.getElementById("activitySelect").value;
+      profile.posture = document.getElementById("postureSelect").value;
+
+      if (currentUnit === "cm") {
+        profile.yourCm = Number(document.getElementById("yourHeightCm").value) || 172;
+        profile.fatherCm = Number(document.getElementById("fatherHeightCm").value) || 180;
+        profile.motherCm = Number(document.getElementById("motherHeightCm").value) || 164;
+      } else {
+        profile.yourCm = +ftInToCm(
+          document.getElementById("yourHeightFt").value,
+          document.getElementById("yourHeightIn").value
+        ).toFixed(1);
+        profile.fatherCm = +ftInToCm(
+          document.getElementById("fatherHeightFt").value,
+          document.getElementById("fatherHeightIn").value
+        ).toFixed(1);
+        profile.motherCm = +ftInToCm(
+          document.getElementById("motherHeightFt").value,
+          document.getElementById("motherHeightIn").value
+        ).toFixed(1);
+      }
+      syncInputsFromProfile();
+    }
+
+    function calculateGeneticsAndGH() {
+      // Mid-parental height formula
+      const rawMid = (profile.fatherCm + profile.motherCm) / 2;
+      const targetCm = profile.sex === "male" ? rawMid + 6.5 : rawMid - 6.5;
+      const minRangeCm = targetCm - 8.5;
+      const maxRangeCm = targetCm + 8.5;
+
+      // Natural GH readiness score (0-100)
+      let ghScore = 50;
+      if (profile.sleep >= 8.5) ghScore += 25;
+      else if (profile.sleep >= 7.5) ghScore += 18;
+      else if (profile.sleep >= 6.5) ghScore += 8;
+      else ghScore -= 5;
+
+      if (profile.activity === "high") ghScore += 18;
+      else if (profile.activity === "moderate") ghScore += 12;
+      else ghScore += 2;
+
+      if (profile.posture === "upright") ghScore += 7;
+      else if (profile.posture === "average") ghScore += 4;
+
+      ghScore = Math.min(100, Math.max(25, ghScore));
+
+      // Growth phase status
+      let phaseLabel = "Active Growth Window";
+      if ((profile.sex === "male" && profile.age >= 21) || (profile.sex === "female" && profile.age >= 19)) {
+        phaseLabel = "Posture & Decompression Focus";
+      } else if (profile.growthTiming === "late") {
+        phaseLabel = "Late-Bloomer Potential";
+      }
+
+      // Protein target (1.8g/kg for active growth & bone matrix)
+      const proteinGrams = Math.round(profile.weight * 1.8);
+
+      // Update Hero & Results UI
+      document.getElementById("heroPhaseBadge").textContent = phaseLabel;
+      document.getElementById("heroCurrentHeight").textContent = formatHeight(profile.yourCm);
+      document.getElementById("heroGeneticTarget").textContent = formatHeight(targetCm);
+      document.getElementById("heroGhScore").textContent = `${ghScore} / 100`;
+      document.getElementById("pillarSleep").textContent = `${profile.sleep} hrs`;
+      document.getElementById("pillarProtein").textContent = `${proteinGrams} g/day`;
+      document.getElementById("pillarPosture").textContent = profile.posture === "slouched" ? "+2–3 cm" : "+1–2 cm";
+      document.getElementById("proteinTargetVal").textContent = `${proteinGrams} g`;
+
+      document.getElementById("targetHeightDisplay").textContent = formatHeight(targetCm);
+      document.getElementById("targetRangeDisplay").textContent =
+        `Expected genetic range: ${formatHeight(minRangeCm)} – ${formatHeight(maxRangeCm)}`;
+
+      document.getElementById("ghScoreValue").textContent = ghScore;
+      const circumference = 314;
+      document.getElementById("scoreRingFill").style.strokeDashoffset =
+        circumference - (ghScore / 100) * circumference;
+
+      // Height comparison bar (scale 145cm to 210cm)
+      const scaleMin = 145;
+      const scaleMax = 210;
+      const pct = (val) => Math.min(98, Math.max(2, ((val - scaleMin) / (scaleMax - scaleMin)) * 100));
+
+      document.getElementById("barYouLabel").textContent = formatHeight(profile.yourCm);
+      document.getElementById("barFatherLabel").textContent = formatHeight(profile.fatherCm);
+      document.getElementById("barTargetLabel").textContent = formatHeight(targetCm);
+
+      const bandLeft = pct(minRangeCm);
+      const bandRight = pct(maxRangeCm);
+      const bandEl = document.getElementById("geneticRangeBand");
+      bandEl.style.left = `${bandLeft}%`;
+      bandEl.style.width = `${Math.max(4, bandRight - bandLeft)}%`;
+
+      document.getElementById("markerYou").style.left = `${pct(profile.yourCm)}%`;
+      document.getElementById("markerTarget").style.left = `${pct(targetCm)}%`;
+
+      // Dynamic Insights
+      const diff = +(targetCm - profile.yourCm).toFixed(1);
+      const insights = [];
+      if (diff > 0) {
+        insights.push(
+          `<strong>Genetic Room:</strong> You are currently <strong>${formatHeight(diff)}</strong> below your mid-parental midpoint (${formatHeight(targetCm)}).`
+        );
+      } else {
+        insights.push(
+          `<strong>Above Midpoint:</strong> You have already reached or surpassed your mid-parental midpoint by <strong>${formatHeight(Math.abs(diff))}</strong>!`
+        );
+      }
+
+      if (profile.sleep < 8) {
+        insights.push(
+          `<strong>Sleep GH Opportunity:</strong> Increasing sleep from ${profile.sleep} hrs to <strong>8.5–9 hrs</strong> boosts slow-wave sleep, where ~70% of daily natural growth hormone pulses occur.`
+        );
+      } else {
+        insights.push(
+          `<strong>Strong Sleep Foundation:</strong> ${profile.sleep} hrs supports full nocturnal HGH pulsatility. Keep lights dim 45 minutes before bed.`
+        );
+      }
+
+      if (profile.posture === "slouched") {
+        insights.push(
+          `<strong>Immediate Posture Gain:</strong> Correcting forward-head posture and anterior pelvic tilt with your morning dead hangs and wall angels can unlock <strong>2–3 cm</strong> of standing height.`
+        );
+      } else {
+        insights.push(
+          `<strong>Spinal Hydration:</strong> Morning bar dead hangs and cobra stretches keep intervertebral discs decompressed throughout the day.`
+        );
+      }
+
+      document.getElementById("geneticInsights").innerHTML = insights
+        .map((txt) => `<div class="insight-item">${txt}</div>`)
+        .join("");
+
+      return { targetCm, minRangeCm, maxRangeCm, ghScore, proteinGrams, phaseLabel };
+    }
+
+    // ==========================================
+    // 4. WORKOUT ROUTINES, NUTRITION & TIMER
+    // ==========================================
+    function renderWorkouts() {
+      const mapping = [
+        ["morning", "morningWorkList"],
+        ["afternoon", "afternoonWorkList"],
+        ["night", "nightWorkList"]
+      ];
+
+      mapping.forEach(([period, listId]) => {
+        const ul = document.getElementById(listId);
+        ul.innerHTML = WORKOUT_ROUTINES[period]
+          .map((task) => {
+            const isDone = !!completedTasks[task.id];
+            return `
+              <li class="task-item ${isDone ? "done" : ""}">
+                <div class="task-top">
+                  <label class="task-check-label">
+                    <input type="checkbox" data-task-id="${task.id}" ${isDone ? "checked" : ""} />
+                    <span>${task.title}</span>
+                  </label>
+                  <button type="button" class="timer-trigger" data-timer-name="${task.title}" data-timer-sec="${task.seconds}">
+                    ${task.seconds}s
+                  </button>
+                </div>
+                <span class="task-meta">${task.meta}</span>
+              </li>
+            `;
+          })
+          .join("");
+      });
+    }
+
+    function renderMeals() {
+      const grid = document.getElementById("mealsGrid");
+      const meals = MEAL_PLANS[currentDiet] || MEAL_PLANS.balanced;
+      grid.innerHTML = meals
+        .map((meal) => {
+          const isDone = !!completedTasks[meal.id];
           return `
-            <li class="task-item ${checked ? "done" : ""}">
-              <div class="task-top">
-                <label class="task-check-label">
-                  <input type="checkbox" class="work-checkbox" data-id="${item.id}" ${checked ? "checked" : ""} />
-                  <span>${item.name}</span>
+            <article class="card meal-card ${isDone ? "done" : ""}">
+              <div class="meal-header">
+                <span class="meal-slot">${meal.slot}</span>
+                <label class="meal-check">
+                  <input type="checkbox" data-task-id="${meal.id}" ${isDone ? "checked" : ""} />
+                  <span>Completed</span>
                 </label>
-                ${timerBtn}
               </div>
-              <span class="task-meta">${item.meta}</span>
-            </li>
+              <h3>${meal.title}</h3>
+              <p>${meal.desc}</p>
+              <div class="nutrient-tags">
+                ${meal.tags.map((t) => `<span class="nutrient-tag">${t}</span>`).join("")}
+              </div>
+            </article>
           `;
         })
         .join("");
-    });
-
-    ulEvents();
-  }
-
-  function ulEvents() {
-    document.querySelectorAll(".work-checkbox").forEach((cb) => {
-      cb.addEventListener("change", (e) => {
-        const id = e.target.dataset.id;
-        state.completedTasks[id] = e.target.checked;
-        saveState();
-        e.target.closest(".task-item").classList.toggle("done", e.target.checked);
-        updateChecklistProgress();
-      });
-    });
-
-    document.querySelectorAll(".timer-trigger").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        setTimer(Number(btn.dataset.seconds), btn.dataset.name);
-        startTimer();
-      });
-    });
-  }
-
-  function renderMeals() {
-    const meals = MEAL_PLANS[state.diet] || MEAL_PLANS.balanced;
-    const grid = document.getElementById("mealsGrid");
-    grid.innerHTML = meals
-      .map((meal) => {
-        const checked = !!state.completedMeals[meal.id];
-        return `
-          <article class="card meal-card">
-            <div class="meal-header">
-              <span class="meal-slot">${meal.slot}</span>
-              <label class="meal-check">
-                <input type="checkbox" class="meal-checkbox" data-id="${meal.id}" ${checked ? "checked" : ""} />
-                Done
-              </label>
-            </div>
-            <h3>${meal.title}</h3>
-            <p>${meal.desc}</p>
-            <div class="nutrient-tags">
-              ${meal.tags.map((t) => `<span class="nutrient-tag">${t}</span>`).join("")}
-            </div>
-          </article>
-        `;
-      })
-      .join("");
-
-    document.querySelectorAll(".meal-checkbox").forEach((cb) => {
-      cb.addEventListener("change", (e) => {
-        state.completedMeals[e.target.dataset.id] = e.target.checked;
-        saveState();
-        updateChecklistProgress();
-      });
-    });
-  }
-
-  function updateChecklistProgress() {
-    const totalWork = WORKOUT_DATA.morning.length + WORKOUT_DATA.afternoon.length + WORKOUT_DATA.night.length;
-    const totalMeals = 4;
-    const doneWork = Object.values(state.completedTasks).filter(Boolean).length;
-    const doneMeals = Object.values(state.completedMeals).filter(Boolean).length;
-    const pct = Math.round(((doneWork + doneMeals) / (totalWork + totalMeals)) * 100);
-    document.getElementById("heroDailyProgress").textContent = `${pct}%`;
-  }
-
-  // --- Exercise Timer ---
-  let timerTotal = 45;
-  let timerRemaining = 45;
-  let timerInterval = null;
-
-  function formatClock(sec) {
-    const m = Math.floor(sec / 60);
-    const s = sec % 60;
-    return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
-  }
-
-  function playChime() {
-    try {
-      const ctx = new (window.AudioContext || window.webkitAudioContext)();
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = "sine";
-      osc.frequency.value = 660;
-      gain.gain.setValueAtTime(0.15, ctx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.45);
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start();
-      osc.stop(ctx.currentTime + 0.45);
-    } catch {
-      // Audio optional
     }
-  }
 
-  function setTimer(seconds, name) {
-    clearInterval(timerInterval);
-    timerInterval = null;
-    timerTotal = seconds;
-    timerRemaining = seconds;
-    document.getElementById("timerExerciseName").textContent = `Active: ${name}`;
-    document.getElementById("timerDisplay").textContent = formatClock(timerRemaining);
-    document.getElementById("timerStartBtn").textContent = "Start";
-  }
+    function updateDailyProgress() {
+      const totalItems =
+        WORKOUT_ROUTINES.morning.length +
+        WORKOUT_ROUTINES.afternoon.length +
+        WORKOUT_ROUTINES.night.length +
+        MEAL_PLANS[currentDiet].length;
 
-  function startTimer() {
-    const btn = document.getElementById("timerStartBtn");
-    if (timerInterval) {
-      clearInterval(timerInterval);
-      timerInterval = null;
-      btn.textContent = "Resume";
-      return;
+      const doneCount = Object.values(completedTasks).filter(Boolean).length;
+      const pct = Math.min(100, Math.round((doneCount / totalItems) * 100));
+      document.getElementById("heroDailyProgress").textContent = `${pct}%`;
     }
-    if (timerRemaining <= 0) timerRemaining = timerTotal;
-    btn.textContent = "Pause";
-    timerInterval = setInterval(() => {
-      timerRemaining -= 1;
-      document.getElementById("timerDisplay").textContent = formatClock(Math.max(0, timerRemaining));
-      if (timerRemaining <= 0) {
+
+    document.addEventListener("change", (e) => {
+      if (e.target.matches("input[data-task-id]")) {
+        const id = e.target.dataset.taskId;
+        completedTasks[id] = e.target.checked;
+        localStorage.setItem(getUserStorageKey("tasks"), JSON.stringify(completedTasks));
+        renderWorkouts();
+        renderMeals();
+        updateDailyProgress();
+      }
+    });
+
+    // Exercise Countdown Timer
+    let timerDefaultSec = 45;
+    let timerRemaining = 45;
+    let timerInterval = null;
+
+    function updateTimerDisplay() {
+      const mins = String(Math.floor(timerRemaining / 60)).padStart(2, "0");
+      const secs = String(timerRemaining % 60).padStart(2, "0");
+      document.getElementById("timerDisplay").textContent = `${mins}:${secs}`;
+    }
+
+    document.addEventListener("click", (e) => {
+      const trigger = e.target.closest(".timer-trigger");
+      if (trigger) {
         clearInterval(timerInterval);
         timerInterval = null;
-        btn.textContent = "Start";
-        playChime();
+        document.getElementById("timerStartBtn").textContent = "Start";
+        timerDefaultSec = Number(trigger.dataset.timerSec) || 45;
+        timerRemaining = timerDefaultSec;
+        document.getElementById("timerExerciseName").textContent = `Ready: ${trigger.dataset.timerName}`;
+        updateTimerDisplay();
       }
-    }, 1000);
-  }
-
-  document.getElementById("timerStartBtn").addEventListener("click", startTimer);
-  document.getElementById("timerResetBtn").addEventListener("click", () => {
-    clearInterval(timerInterval);
-    timerInterval = null;
-    timerRemaining = timerTotal;
-    document.getElementById("timerDisplay").textContent = formatClock(timerRemaining);
-    document.getElementById("timerStartBtn").textContent = "Start";
-  });
-
-  // --- AI Chat ---
-  const chatMessages = document.getElementById("chatMessages");
-  const chatForm = document.getElementById("chatForm");
-  const chatInput = document.getElementById("chatInput");
-
-  function appendChatMessage(role, text) {
-    const div = document.createElement("div");
-    div.className = `msg ${role === "user" ? "msg-user" : "msg-ai"}`;
-    const author = document.createElement("span");
-    author.className = "msg-author";
-    author.textContent = role === "user" ? "You" : "ApexHeight AI";
-    const body = document.createElement("div");
-    body.textContent = text;
-    div.appendChild(author);
-    div.appendChild(body);
-    chatMessages.appendChild(div);
-    chatMessages.scrollTop = chatMessages.scrollHeight;
-  }
-
-  async function handleUserQuestion(text) {
-    const trimmed = text.trim();
-    if (!trimmed) return;
-    appendChatMessage("user", trimmed);
-    chatInput.value = "";
-
-    const apiConfig = {
-      apiKey: document.getElementById("customApiKey").value,
-      baseUrl: document.getElementById("customApiBase").value,
-      model: document.getElementById("customModelName").value
-    };
-    const reply = await window.ApexAICoach.generateReply(trimmed, computeAnalysis(), apiConfig);
-    appendChatMessage("ai", reply);
-  }
-
-  chatForm.addEventListener("submit", (e) => {
-    e.preventDefault();
-    handleUserQuestion(chatInput.value);
-  });
-
-  document.querySelectorAll(".chip-btn").forEach((chip) => {
-    chip.addEventListener("click", () => {
-      handleUserQuestion(chip.dataset.prompt);
     });
-  });
 
-  document.getElementById("toggleApiPanel").addEventListener("click", () => {
-    document.getElementById("apiKeyPanel").classList.toggle("hidden");
-  });
+    document.getElementById("timerStartBtn").addEventListener("click", function () {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        this.textContent = "Start";
+        return;
+      }
+      if (timerRemaining <= 0) timerRemaining = timerDefaultSec;
+      this.textContent = "Pause";
+      timerInterval = setInterval(() => {
+        timerRemaining--;
+        updateTimerDisplay();
+        if (timerRemaining <= 0) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+          document.getElementById("timerStartBtn").textContent = "Start";
+          document.getElementById("timerExerciseName").textContent = "Complete! Great set.";
+        }
+      }, 1000);
+    });
 
-  // --- Height Log & SVG Trend Chart ---
-  function renderLogsAndChart() {
-    const sorted = [...state.logs].sort((a, b) => a.date.localeCompare(b.date));
-    const list = document.getElementById("logHistoryList");
-    list.innerHTML = [...sorted]
-      .reverse()
-      .slice(0, 6)
-      .map(
-        (entry) => `
-        <li>
-          <span>${entry.date}</span>
-          <strong>${formatHeight(entry.heightCm)} • ${entry.sleep}h sleep</strong>
-        </li>
-      `
-      )
-      .join("");
+    document.getElementById("timerResetBtn").addEventListener("click", () => {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      document.getElementById("timerStartBtn").textContent = "Start";
+      timerRemaining = timerDefaultSec;
+      updateTimerDisplay();
+    });
 
-    const badge = document.getElementById("chartDeltaBadge");
-    if (sorted.length >= 2) {
-      const delta = sorted[sorted.length - 1].heightCm - sorted[0].heightCm;
-      const sign = delta >= 0 ? "+" : "";
-      badge.textContent = `${sign}${delta.toFixed(1)} cm over ${sorted.length} check-ins`;
-    } else {
-      badge.textContent = "Log 2+ days to see trend";
+    // ==========================================
+    // 5. AI COACH CHAT
+    // ==========================================
+    const chatMessages = document.getElementById("chatMessages");
+    const chatInput = document.getElementById("chatInput");
+
+    function appendChatMessage(role, text) {
+      const div = document.createElement("div");
+      div.className = `msg ${role === "user" ? "msg-user" : "msg-ai"}`;
+      div.innerHTML = `<span class="msg-author">${role === "user" ? "You" : "ApexHeight AI"}</span>${text}`;
+      chatMessages.appendChild(div);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
     }
 
-    const svg = document.getElementById("heightChartSvg");
-    if (sorted.length === 0) {
-      svg.innerHTML = `<text x="300" y="120" text-anchor="middle" fill="#64748b" font-size="14">No entries yet. Add your morning height check-in.</text>`;
-      return;
+    function generateSmartCoachReply(question) {
+      const stats = calculateGeneticsAndGH();
+      const q = question.toLowerCase();
+
+      if (q.includes("parent") || q.includes("gene") || q.includes("target")) {
+        return `Based on your father (${formatHeight(profile.fatherCm)}) and mother (${formatHeight(profile.motherCm)}), your mid-parental target is ${formatHeight(stats.targetCm)} (expected genetic range: ${formatHeight(stats.minRangeCm)} – ${formatHeight(stats.maxRangeCm)}).\n\nAt age ${profile.age} (${stats.phaseLabel}), your highest-leverage moves are hitting ${stats.proteinGrams}g daily protein, getting 8.5+ hours of dark-room sleep, and doing daily spinal decompression.`;
+      }
+      if (q.includes("gh") || q.includes("hormone") || q.includes("tonight") || q.includes("sleep")) {
+        return `To maximize your natural Growth Hormone surge tonight:\n1. Stop eating sugar/heavy carbs 2.5–3 hours before bed so insulin stays low.\n2. Sleep in a cool (18–20°C), pitch-dark room for 8.5+ hours — your largest HGH pulse hits during the first 90 minutes of deep slow-wave sleep.\n3. Do 3 sets of 30s Cobra stretches + 90/90 hip stretches before lying down.`;
+      }
+      if (q.includes("posture") || q.includes("stretch") || q.includes("routine") || q.includes("spine")) {
+        return `Here is your 15-minute spinal decompression & posture stack:\n• 0–3 min: Bar Dead Hangs (3 × 40s) to hydrate spinal discs.\n• 3–7 min: Cat-Cow + Thoracic Extensions (2 × 12 slow reps).\n• 7–11 min: Wall Angels & Chin Tucks (3 × 12 reps) to fix forward neck.\n• 11–15 min: Cobra Stretch + Hip Flexor Lunge Stretch (45s/side).`;
+      }
+      if (q.includes("food") || q.includes("eat") || q.includes("igf") || q.includes("bone")) {
+        return `Top 6 foods for bone mineralization and natural IGF-1 (target ${stats.proteinGrams}g protein/day):\n1. Whole pasture eggs (Vitamin D3, choline, leucine)\n2. Greek yogurt / kefir or calcium-set tofu (bioavailable calcium)\n3. Wild salmon or sardines (Omega-3 + Vitamin D + bone calcium)\n4. Pumpkin seeds & lentils (Zinc + L-Arginine for pituitary signaling)\n5. Spinach & broccoli (Vitamin K1/K2 + magnesium)\n6. Lean poultry or tempeh (complete amino acid profile).`;
+      }
+      return `Your current profile shows a ${stats.ghScore}/100 Natural GH Score, ${formatHeight(profile.yourCm)} current height, and a ${formatHeight(stats.targetCm)} genetic midpoint.\n\nFocus on completing today's 3-part movement checklist (morning decompression, afternoon sprints/jumps, evening stretches) and hitting ${stats.proteinGrams}g of protein at least 2.5 hours before sleep.`;
     }
 
-    const W = 600;
-    const H = 240;
-    const padX = 52;
-    const padY = 30;
-    const heights = sorted.map((d) => d.heightCm);
-    const minH = Math.min(...heights) - 1;
-    const maxH = Math.max(...heights) + 1;
-    const rangeH = Math.max(2, maxH - minH);
+    async function handleCoachSubmit(promptText) {
+      appendChatMessage("user", promptText);
+      const apiKey = localStorage.getItem("apexheight_openai_key") || "";
 
-    const points = sorted.map((d, i) => {
-      const x =
+      if (!apiKey) {
+        setTimeout(() => {
+          appendChatMessage("ai", generateSmartCoachReply(promptText));
+        }, 250);
+        return;
+      }
+
+      try {
+        const stats = calculateGeneticsAndGH();
+        const res = await fetch("https://api.openai.com/v1/chat/completions", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${apiKey}`
+          },
+          body: JSON.stringify({
+            model: "gpt-4o-mini",
+            messages: [
+              {
+                role: "system",
+                content: `You are ApexHeight AI, an evidence-based height, posture, sleep, and nutrition coach. User profile: age ${profile.age}, sex ${profile.sex}, current height ${profile.yourCm}cm, father ${profile.fatherCm}cm, mother ${profile.motherCm}cm, genetic target ${stats.targetCm}cm, sleep ${profile.sleep}h. Never recommend unprescribed HGH drugs.`
+              },
+              { role: "user", content: promptText }
+            ]
+          })
+        });
+        const data = await res.json();
+        const reply = data.choices?.[0]?.message?.content || generateSmartCoachReply(promptText);
+        appendChatMessage("ai", reply);
+      } catch {
+        appendChatMessage("ai", generateSmartCoachReply(promptText));
+      }
+    }
+
+    document.getElementById("chatForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const text = chatInput.value.trim();
+      if (!text) return;
+      chatInput.value = "";
+      handleCoachSubmit(text);
+    });
+
+    document.querySelectorAll(".chip-btn").forEach((btn) => {
+      btn.addEventListener("click", () => handleCoachSubmit(btn.dataset.prompt));
+    });
+
+    document.getElementById("toggleApiPanelBtn").addEventListener("click", () => {
+      document.getElementById("apiPanel").classList.toggle("hidden");
+    });
+
+    document.getElementById("saveApiKeyBtn").addEventListener("click", () => {
+      const val = document.getElementById("apiKeyInput").value.trim();
+      localStorage.setItem("apexheight_openai_key", val);
+      alert(val ? "OpenAI API key saved locally in your browser." : "API key cleared; using built-in AI Coach.");
+    });
+
+    // ==========================================
+    // 6. HEIGHT TRACKER & SVG CHART
+    // ==========================================
+    function renderTracker() {
+      const listEl = document.getElementById("logHistoryList");
+      const svg = document.getElementById("heightTrendSvg");
+      const badge = document.getElementById("trendDeltaBadge");
+
+      document.getElementById("logHeightLabel").textContent =
+        currentUnit === "cm" ? "Morning Height (cm)" : "Morning Height (inches)";
+
+      if (!heightLogs.length) {
+        heightLogs = [{ date: new Date().toISOString().slice(0, 10), cm: profile.yourCm }];
+      }
+
+      const sorted = [...heightLogs].sort((a, b) => a.date.localeCompare(b.date));
+
+      listEl.innerHTML = [...sorted]
+        .reverse()
+        .map(
+          (entry) => `
+          <li>
+            <span>${entry.date}</span>
+            <strong>${formatHeight(entry.cm)}</strong>
+          </li>
+        `
+        )
+        .join("");
+
+      const first = sorted[0].cm;
+      const last = sorted[sorted.length - 1].cm;
+      const delta = +(last - first).toFixed(1);
+      badge.textContent =
+        sorted.length === 1
+          ? "Baseline Set"
+          : `${delta >= 0 ? "+" : ""}${formatHeight(delta)} change`;
+
+      // Render SVG chart
+      const W = 600;
+      const H = 260;
+      const pad = { top: 28, right: 32, bottom: 38, left: 54 };
+      const vals = sorted.map((d) => d.cm);
+      const minVal = Math.min(...vals) - 1.5;
+      const maxVal = Math.max(...vals) + 1.5;
+
+      const xPos = (i) =>
         sorted.length === 1
           ? W / 2
-          : padX + (i / (sorted.length - 1)) * (W - padX * 2);
-      const y = H - padY - ((d.heightCm - minH) / rangeH) * (H - padY * 2);
-      return { x, y, ...d };
-    });
+          : pad.left + (i / (sorted.length - 1)) * (W - pad.left - pad.right);
+      const yPos = (v) =>
+        pad.top + (1 - (v - minVal) / (maxVal - minVal || 1)) * (H - pad.top - pad.bottom);
 
-    const polylinePts = points.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ");
-    const gridLines = [0, 0.5, 1]
-      .map((f) => {
-        const y = H - padY - f * (H - padY * 2);
-        const val = (minH + f * rangeH).toFixed(1);
-        return `
-          <line x1="${padX}" y1="${y}" x2="${W - padX}" y2="${y}" stroke="#dbe4f0" stroke-dasharray="4 4" />
-          <text x="${padX - 8}" y="${y + 4}" text-anchor="end" fill="#64748b" font-size="11">${val}cm</text>
-        `;
-      })
-      .join("");
+      const points = sorted.map((d, i) => `${xPos(i)},${yPos(d.cm)}`).join(" ");
+      const gridLines = [0, 0.5, 1]
+        .map((t) => {
+          const val = minVal + t * (maxVal - minVal);
+          const y = yPos(val);
+          return `
+            <line x1="${pad.left}" y1="${y}" x2="${W - pad.right}" y2="${y}" stroke="#dce4f0" stroke-dasharray="4 4" />
+            <text x="${pad.left - 8}" y="${y + 4}" text-anchor="end" font-size="11" fill="#64748b">${formatHeight(val)}</text>
+          `;
+        })
+        .join("");
 
-    const dots = points
-      .map(
-        (p) => `
-        <circle cx="${p.x}" cy="${p.y}" r="5" fill="#0f766e" stroke="#ffffff" stroke-width="2" />
-        <text x="${p.x}" y="${p.y - 10}" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="600">${p.heightCm.toFixed(1)}</text>
-        <text x="${p.x}" y="${H - 8}" text-anchor="middle" fill="#64748b" font-size="10">${p.date.slice(5)}</text>
-      `
-      )
-      .join("");
+      const dots = sorted
+        .map((d, i) => {
+          const cx = xPos(i);
+          const cy = yPos(d.cm);
+          return `
+            <circle cx="${cx}" cy="${cy}" r="5.5" fill="#0f766e" stroke="#ffffff" stroke-width="2.5" />
+            <text x="${cx}" y="${H - 12}" text-anchor="middle" font-size="11" fill="#64748b">${d.date.slice(5)}</text>
+          `;
+        })
+        .join("");
 
-    svg.innerHTML = `
-      ${gridLines}
-      <polyline fill="none" stroke="#0f766e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="${polylinePts}" />
-      ${dots}
-    `;
-  }
-
-  document.getElementById("heightLogForm").addEventListener("submit", (e) => {
-    e.preventDefault();
-    const date = document.getElementById("logDateInput").value;
-    const rawVal = Number(document.getElementById("logHeightInput").value);
-    const sleep = Number(document.getElementById("logSleepInput").value);
-    const heightCm = state.unit === "cm" ? rawVal : Math.round(rawVal * 2.54 * 10) / 10;
-
-    const existingIdx = state.logs.findIndex((item) => item.date === date);
-    if (existingIdx >= 0) {
-      state.logs[existingIdx] = { date, heightCm, sleep };
-    } else {
-      state.logs.push({ date, heightCm, sleep });
+      svg.innerHTML = `
+        ${gridLines}
+        ${sorted.length > 1 ? `<polyline fill="none" stroke="#0f766e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="${points}" />` : ""}
+        ${dots}
+      `;
     }
-    saveState();
-    renderLogsAndChart();
-  });
 
-  // --- Form & Toggle Listeners ---
-  profileForm.addEventListener("submit", (e) => {
-    e.preventDefault();
-    readFormIntoState();
-    syncFormFromState();
-    renderDashboard();
-    const note = document.getElementById("profileSavedNote");
-    note.textContent = "Updated & saved!";
-    setTimeout(() => {
-      note.textContent = "Auto-saved to your browser";
-    }, 1800);
-  });
+    document.getElementById("heightLogForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const date = document.getElementById("logDateInput").value;
+      const rawVal = Number(document.getElementById("logHeightInput").value);
+      if (!date || !rawVal) return;
 
-  profileForm.addEventListener("change", () => {
-    readFormIntoState();
-    renderDashboard();
-  });
+      const cm = currentUnit === "cm" ? rawVal : +(rawVal * 2.54).toFixed(1);
+      const existingIdx = heightLogs.findIndex((item) => item.date === date);
+      if (existingIdx >= 0) heightLogs[existingIdx].cm = cm;
+      else heightLogs.push({ date, cm });
 
-  unitButtons.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      readFormIntoState();
-      state.unit = btn.dataset.unit;
-      saveState();
-      syncFormFromState();
-      renderDashboard();
-      renderLogsAndChart();
+      localStorage.setItem(getUserStorageKey("logs"), JSON.stringify(heightLogs));
+      renderTracker();
+      document.getElementById("logHeightInput").value = "";
     });
-  });
 
-  dietButtons.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      state.diet = btn.dataset.diet;
-      saveState();
-      dietButtons.forEach((b) => b.classList.toggle("active", b.dataset.diet === state.diet));
+    // ==========================================
+    // 7. GLOBAL CONTROLS & INITIALIZATION
+    // ==========================================
+    document.getElementById("profileForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      readProfileFromForm();
+      localStorage.setItem(getUserStorageKey("profile"), JSON.stringify(profile));
+      calculateGeneticsAndGH();
+      renderTracker();
+    });
+
+    document.querySelectorAll(".unit-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        readProfileFromForm();
+        currentUnit = btn.dataset.unit;
+        document.querySelectorAll(".unit-btn").forEach((b) => b.classList.toggle("active", b === btn));
+        document.getElementById("cmInputsGroup").classList.toggle("hidden", currentUnit !== "cm");
+        document.getElementById("ftInputsGroup").classList.toggle("hidden", currentUnit !== "ft");
+        syncInputsFromProfile();
+        calculateGeneticsAndGH();
+        renderTracker();
+      });
+    });
+
+    document.querySelectorAll(".filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        currentDiet = btn.dataset.diet;
+        document.querySelectorAll(".filter-btn").forEach((b) => b.classList.toggle("active", b === btn));
+        renderMeals();
+        updateDailyProgress();
+      });
+    });
+
+    function loadAllUserData() {
+      const savedProfile = JSON.parse(localStorage.getItem(getUserStorageKey("profile")) || "null");
+      profile = savedProfile ? { ...DEFAULT_PROFILE, ...savedProfile } : { ...DEFAULT_PROFILE };
+
+      completedTasks = JSON.parse(localStorage.getItem(getUserStorageKey("tasks")) || "{}");
+      heightLogs = JSON.parse(localStorage.getItem(getUserStorageKey("logs")) || "[]");
+
+      document.getElementById("logDateInput").value = new Date().toISOString().slice(0, 10);
+      syncInputsFromProfile();
+      calculateGeneticsAndGH();
+      renderWorkouts();
       renderMeals();
-    });
-  });
+      updateDailyProgress();
+      renderTracker();
+    }
 
-  document.getElementById("resetDataBtn").addEventListener("click", () => {
-    localStorage.removeItem(STORAGE_KEY);
-    state = structuredClone(DEFAULT_STATE);
-    syncFormFromState();
-    renderDashboard();
-    renderWorkouts();
-    renderMeals();
-    renderLogsAndChart();
-  });
-
-  // --- Init ---
-  syncFormFromState();
-  renderDashboard();
-  renderWorkouts();
-  renderMeals();
-  renderLogsAndChart();
-  appendChatMessage(
-    "ai",
-    "Welcome to ApexHeight AI! Fill in your father's height, mother's height, and your stats above — then click any quick question or ask me what to work and what to eat today."
-  );
-})();
-
+    // Boot App
+    updateAuthUI();
+    loadAllUserData();
   </script>
 </body>
 </html>
-
