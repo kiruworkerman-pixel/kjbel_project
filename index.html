@@ -1,0 +1,2518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ApexHeight AI — Genetics, Natural Growth Hormone & Daily Height Planner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+:root {
+  --bg: #f4f7fb;
+  --bg-alt: #eaf0f8;
+  --surface: #ffffff;
+  --text: #0f172a;
+  --text-muted: #475569;
+  --border: #dce4f0;
+  --primary: #0f766e;
+  --primary-hover: #0d5e58;
+  --primary-soft: #ccfbf1;
+  --accent: #0284c7;
+  --accent-soft: #e0f2fe;
+  --warning-bg: #fffbeb;
+  --warning-border: #fde68a;
+  --warning-text: #92400e;
+  --success: #059669;
+  --shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+  --radius: 16px;
+  --radius-sm: 10px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+h1, h2, h3, h4 {
+  font-family: "Space Grotesk", "Inter", sans-serif;
+  line-height: 1.2;
+  margin: 0 0 0.5rem;
+}
+
+.container {
+  width: min(1160px, 92%);
+  margin: 0 auto;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Header */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+
+.topbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 68px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  text-decoration: none;
+  color: var(--text);
+  font-size: 1.15rem;
+  font-family: "Space Grotesk", sans-serif;
+}
+
+.brand-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  color: #fff;
+  font-weight: 700;
+}
+
+.nav-links {
+  display: flex;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--text-muted);
+  font-weight: 500;
+  font-size: 0.92rem;
+  transition: color 0.15s ease;
+}
+
+.nav-links a:hover {
+  color: var(--primary);
+}
+
+.unit-toggle, .diet-filter {
+  display: inline-flex;
+  background: var(--bg-alt);
+  padding: 4px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+}
+
+.unit-btn, .filter-btn {
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  padding: 0.38rem 0.85rem;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.unit-btn.active, .filter-btn.active {
+  background: var(--surface);
+  color: var(--primary);
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 0.75rem 1.25rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.12s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: var(--primary-hover);
+}
+
+.btn-secondary {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+.btn-secondary:hover {
+  background: var(--bg-alt);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+}
+
+.btn-ghost:hover {
+  background: var(--bg-alt);
+  color: var(--text);
+}
+
+.btn-sm {
+  padding: 0.45rem 0.85rem;
+  font-size: 0.84rem;
+}
+
+.full-width {
+  width: 100%;
+}
+
+/* Hero */
+.hero {
+  padding: 3.5rem 0 3rem;
+  background:
+    radial-gradient(circle at 85% 15%, rgba(2, 132, 199, 0.12), transparent 45%),
+    radial-gradient(circle at 15% 80%, rgba(15, 118, 110, 0.12), transparent 45%);
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.95fr;
+  gap: 2rem;
+  align-items: center;
+}
+
+.pill {
+  display: inline-block;
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-weight: 600;
+  font-size: 0.82rem;
+  margin-bottom: 1rem;
+}
+
+.hero h1 {
+  font-size: clamp(2rem, 3.8vw, 3rem);
+  letter-spacing: -0.02em;
+  margin-bottom: 1rem;
+}
+
+.hero-subtitle {
+  color: var(--text-muted);
+  font-size: 1.05rem;
+  margin: 0 0 1.5rem;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 0.85rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.4rem;
+}
+
+.medical-notice {
+  background: var(--warning-bg);
+  border: 1px solid var(--warning-border);
+  color: var(--warning-text);
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.86rem;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1.5rem;
+}
+
+.hero-summary-card {
+  background: linear-gradient(160deg, #0f172a 0%, #134e4a 100%);
+  color: #f8fafc;
+  border-radius: var(--radius);
+  padding: 1.6rem;
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.18);
+}
+
+.summary-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1.15rem;
+}
+
+.summary-label {
+  font-size: 0.85rem;
+  color: #cbd5e1;
+  font-weight: 500;
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.14);
+  color: #5eead4;
+}
+
+.chart-card .status-badge {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.hero-metrics {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.85rem;
+  margin-bottom: 1.15rem;
+}
+
+.metric-box {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  padding: 0.9rem;
+}
+
+.metric-title {
+  display: block;
+  font-size: 0.78rem;
+  color: #cbd5e1;
+}
+
+.metric-value {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 1.4rem;
+}
+
+.metric-value.accent {
+  color: #5eead4;
+}
+
+.gh-pillars {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.65rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  padding-top: 1rem;
+}
+
+.pillar-item span {
+  display: block;
+  font-size: 0.75rem;
+  color: #cbd5e1;
+}
+
+.pillar-item strong {
+  font-size: 0.95rem;
+}
+
+/* Sections */
+.section {
+  padding: 4rem 0;
+}
+
+.section-alt {
+  background: var(--bg-alt);
+}
+
+.section-head {
+  margin-bottom: 2rem;
+  max-width: 720px;
+}
+
+.head-with-controls {
+  max-width: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.step-tag {
+  display: inline-block;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-weight: 700;
+  color: var(--primary);
+  margin-bottom: 0.4rem;
+}
+
+.section-head h2 {
+  font-size: clamp(1.5rem, 2.5vw, 2.1rem);
+}
+
+.section-head p {
+  margin: 0;
+  color: var(--text-muted);
+}
+
+/* Assessment Form & Results */
+.assessment-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.form-row {
+  display: grid;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.two-col {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.three-col {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.field label {
+  display: block;
+  font-size: 0.84rem;
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+  color: var(--text);
+}
+
+.field input, .field select {
+  width: 100%;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 0.95rem;
+  font-family: inherit;
+  background: #fff;
+  color: var(--text);
+}
+
+.field input:focus, .field select:focus {
+  outline: 2px solid rgba(15, 118, 110, 0.25);
+  border-color: var(--primary);
+}
+
+.ft-in-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.45rem;
+}
+
+.form-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1.25rem;
+  flex-wrap: wrap;
+}
+
+.save-note {
+  font-size: 0.82rem;
+  color: var(--success);
+  font-weight: 500;
+}
+
+/* Results Card */
+.results-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.results-eyebrow {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.target-readout {
+  font-size: 2rem;
+  color: var(--primary);
+  margin: 0.2rem 0;
+}
+
+.range-subtext {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--text-muted);
+}
+
+.gauge-wrap {
+  position: relative;
+  width: 106px;
+  height: 106px;
+  flex-shrink: 0;
+}
+
+.score-ring {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.ring-bg {
+  fill: none;
+  stroke: var(--bg-alt);
+  stroke-width: 10;
+}
+
+.ring-fill {
+  fill: none;
+  stroke: var(--primary);
+  stroke-width: 10;
+  stroke-linecap: round;
+  stroke-dasharray: 314;
+  stroke-dashoffset: 80;
+  transition: stroke-dashoffset 0.5s ease;
+}
+
+.gauge-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.gauge-center strong {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 1.35rem;
+  line-height: 1;
+}
+
+.gauge-center span {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.height-bar-card {
+  background: var(--bg);
+  border-radius: var(--radius-sm);
+  padding: 0.9rem 1rem;
+  margin-bottom: 1.1rem;
+}
+
+.bar-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-bottom: 0.55rem;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.progress-track {
+  position: relative;
+  height: 12px;
+  background: #dce4f0;
+  border-radius: 999px;
+  overflow: visible;
+}
+
+.progress-range {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  background: rgba(15, 118, 110, 0.28);
+  border-radius: 999px;
+}
+
+.progress-marker {
+  position: absolute;
+  top: -4px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  transform: translateX(-50%);
+  border: 3px solid #fff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+.marker-you {
+  background: var(--accent);
+}
+
+.marker-target {
+  background: var(--primary);
+}
+
+.insights-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.insight-item {
+  padding: 0.75rem 0.9rem;
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  border-left: 4px solid var(--primary);
+  font-size: 0.9rem;
+}
+
+/* Workout Section */
+.timer-widget {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.9rem 1.2rem;
+}
+
+.timer-label {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.timer-clock {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 1.55rem;
+  color: var(--primary);
+}
+
+.timer-buttons {
+  display: flex;
+  gap: 0.45rem;
+}
+
+.routine-columns {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+}
+
+.routine-head {
+  margin-bottom: 1rem;
+}
+
+.time-badge {
+  display: inline-block;
+  padding: 0.24rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  margin-bottom: 0.45rem;
+}
+
+.time-badge.morning {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.time-badge.afternoon {
+  background: var(--accent-soft);
+  color: #0369a1;
+}
+
+.time-badge.night {
+  background: #ede9fe;
+  color: #5b21b6;
+}
+
+.task-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.task-item {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.85rem;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.task-item.done {
+  background: #f0fdf4;
+  border-color: #bbf7d0;
+}
+
+.task-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+
+.task-check-label {
+  display: flex;
+  gap: 0.55rem;
+  align-items: flex-start;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.94rem;
+}
+
+.task-check-label input {
+  margin-top: 0.25rem;
+  accent-color: var(--primary);
+  width: 16px;
+  height: 16px;
+}
+
+.task-meta {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: 0.83rem;
+  color: var(--text-muted);
+}
+
+.timer-trigger {
+  flex-shrink: 0;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--primary);
+  border-radius: 6px;
+  padding: 0.25rem 0.55rem;
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.timer-trigger:hover {
+  background: var(--primary-soft);
+}
+
+/* Nutrition Section */
+.nutrient-targets {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.nutrient-pill {
+  padding: 1.1rem;
+}
+
+.nutrient-pill span {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.nutrient-pill strong {
+  display: block;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 1.55rem;
+  color: var(--primary);
+  margin: 0.15rem 0;
+}
+
+.nutrient-pill small {
+  color: var(--text-muted);
+  font-size: 0.78rem;
+}
+
+.meals-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
+.meal-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.meal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.meal-slot {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--accent);
+}
+
+.meal-check {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.meal-check input {
+  accent-color: var(--primary);
+}
+
+.meal-card h3 {
+  font-size: 1.12rem;
+  margin: 0;
+}
+
+.meal-card p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.92rem;
+}
+
+.nutrient-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.nutrient-tag {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 0.2rem 0.65rem;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.gh-timing-tip {
+  background: linear-gradient(90deg, #ecfeff, #f0fdfa);
+  border-color: #99f6e4;
+  font-size: 0.93rem;
+}
+
+/* AI Coach */
+.ai-layout {
+  display: grid;
+  grid-template-columns: 0.82fr 1.18fr;
+  gap: 1.5rem;
+  align-items: stretch;
+}
+
+.ai-sidebar {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.25rem;
+}
+
+.prompt-chips {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin-top: 0.75rem;
+}
+
+.chip-btn {
+  text-align: left;
+  padding: 0.7rem 0.85rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 0.87rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.chip-btn:hover {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+
+.api-optional-box {
+  border-top: 1px solid var(--border);
+  padding-top: 1rem;
+}
+
+.link-toggle {
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--accent);
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.api-panel {
+  margin-top: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.api-panel p {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.api-panel input {
+  padding: 0.5rem 0.65rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 0.82rem;
+}
+
+.chat-window {
+  display: flex;
+  flex-direction: column;
+  height: 520px;
+  padding: 0;
+  overflow: hidden;
+}
+
+.chat-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  background: #fafcff;
+}
+
+.msg {
+  max-width: 86%;
+  padding: 0.85rem 1rem;
+  border-radius: 14px;
+  font-size: 0.92rem;
+  white-space: pre-line;
+}
+
+.msg-ai {
+  align-self: flex-start;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-bottom-left-radius: 4px;
+}
+
+.msg-user {
+  align-self: flex-end;
+  background: var(--primary);
+  color: #fff;
+  border-bottom-right-radius: 4px;
+}
+
+.msg-author {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  opacity: 0.75;
+  margin-bottom: 0.25rem;
+}
+
+.chat-input-bar {
+  display: flex;
+  gap: 0.6rem;
+  padding: 0.9rem 1.1rem;
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.chat-input-bar input {
+  flex: 1;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 0.94rem;
+}
+
+/* Tracker */
+.tracker-grid {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: 1.5rem;
+}
+
+.log-form-card form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  margin-bottom: 1.25rem;
+}
+
+.log-history-wrap h4 {
+  font-size: 0.92rem;
+  margin-bottom: 0.5rem;
+}
+
+.log-history-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  max-height: 170px;
+  overflow-y: auto;
+}
+
+.log-history-list li {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.84rem;
+  padding: 0.45rem 0.65rem;
+  background: var(--bg);
+  border-radius: 8px;
+}
+
+.chart-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.trend-svg {
+  width: 100%;
+  height: auto;
+  background: var(--bg);
+  border-radius: var(--radius-sm);
+}
+
+/* Footer */
+.footer {
+  border-top: 1px solid var(--border);
+  padding: 1.75rem 0;
+  background: var(--surface);
+}
+
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.footer p {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--text-muted);
+}
+
+@media (max-width: 960px) {
+  .hero-grid,
+  .assessment-grid,
+  .routine-columns,
+  .ai-layout,
+  .tracker-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .nutrient-targets {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .meals-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 680px) {
+  .nav-links {
+    display: none;
+  }
+
+  .two-col,
+  .three-col {
+    grid-template-columns: 1fr;
+  }
+
+  .nutrient-targets {
+    grid-template-columns: 1fr;
+  }
+}
+
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark" aria-hidden="true">↑</span>
+        <span>ApexHeight <strong>AI</strong></span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#assessment">Genetics &amp; Height</a>
+        <a href="#workout">What to Work</a>
+        <a href="#nutrition">What to Eat</a>
+        <a href="#ai-coach">AI Coach</a>
+        <a href="#tracker">Tracker</a>
+      </nav>
+      <div class="unit-toggle" role="group" aria-label="Measurement unit">
+        <button type="button" class="unit-btn active" data-unit="cm">cm</button>
+        <button type="button" class="unit-btn" data-unit="ft">ft / in</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="pill">Science-Backed Growth &amp; Posture Optimization</div>
+          <h1>Unlock Your Natural Height Potential with Daily AI Coaching</h1>
+          <p class="hero-subtitle">
+            Calculate your genetic target using your father's and mother's height, optimize your body's natural growth hormone (HGH) pulses through deep sleep, sprint/stretch routines, and bone-building nutrition — all in one daily planner.
+          </p>
+          <div class="hero-actions">
+            <a href="#assessment" class="btn btn-primary">Check Your Genes &amp; Height</a>
+            <a href="#ai-coach" class="btn btn-secondary">Ask the AI Coach</a>
+          </div>
+          <div class="medical-notice" role="note">
+            <strong>Medical Note:</strong> Natural height lengthening happens while growth plates are open (typically through late teens/early 20s). After plates fuse, daily stretching and posture alignment still reclaim 1–3 cm of compressed height. Real HGH therapy is strictly prescription-only from an endocrinologist — avoid unprescribed hormone products.
+          </div>
+        </div>
+
+        <div class="hero-summary-card">
+          <div class="summary-header">
+            <span class="summary-label">Your Live Profile Snapshot</span>
+            <span class="status-badge" id="heroPhaseBadge">Ready to Calculate</span>
+          </div>
+          <div class="hero-metrics">
+            <div class="metric-box">
+              <span class="metric-title">Current Height</span>
+              <strong class="metric-value" id="heroCurrentHeight">172 cm</strong>
+            </div>
+            <div class="metric-box">
+              <span class="metric-title">Genetic Target</span>
+              <strong class="metric-value accent" id="heroGeneticTarget">178.5 cm</strong>
+            </div>
+            <div class="metric-box">
+              <span class="metric-title">Natural GH Score</span>
+              <strong class="metric-value" id="heroGhScore">74 / 100</strong>
+            </div>
+            <div class="metric-box">
+              <span class="metric-title">Today's Checklist</span>
+              <strong class="metric-value" id="heroDailyProgress">0%</strong>
+            </div>
+          </div>
+          <div class="gh-pillars">
+            <div class="pillar-item"><span>Sleep GH Pulse</span><strong id="pillarSleep">7.5 hrs</strong></div>
+            <div class="pillar-item"><span>Protein Target</span><strong id="pillarProtein">110 g/day</strong></div>
+            <div class="pillar-item"><span>Posture Gain</span><strong id="pillarPosture">+1–2 cm</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 1: Genetics & Height Assessment -->
+    <section id="assessment" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="step-tag">Step 01 • Genetics &amp; Biometrics</span>
+          <h2>Father's Genes, Mother's Genes &amp; Your Height Profile</h2>
+          <p>Enter your family height genes and lifestyle habits to calculate your mid-parental target range and growth hormone readiness.</p>
+        </div>
+
+        <div class="assessment-grid">
+          <form id="profileForm" class="card form-card">
+            <div class="form-row two-col">
+              <div class="field">
+                <label for="ageInput">Your Age (years)</label>
+                <input type="number" id="ageInput" min="8" max="70" value="17" required />
+              </div>
+              <div class="field">
+                <label for="sexSelect">Biological Sex</label>
+                <select id="sexSelect">
+                  <option value="male">Male</option>
+                  <option value="female">Female</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row two-col">
+              <div class="field">
+                <label for="weightInput">Your Weight (kg)</label>
+                <input type="number" id="weightInput" min="25" max="200" value="62" required />
+              </div>
+              <div class="field">
+                <label for="growthTimingSelect">Family Growth Pattern</label>
+                <select id="growthTimingSelect">
+                  <option value="average">Average Spurt Timing</option>
+                  <option value="late">Late Bloomer (Parents grew late)</option>
+                  <option value="early">Early Spurt</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Height inputs (CM mode) -->
+            <div id="cmInputsGroup" class="height-inputs-group">
+              <div class="form-row three-col">
+                <div class="field">
+                  <label for="yourHeightCm">Your Height (cm)</label>
+                  <input type="number" id="yourHeightCm" min="100" max="240" step="0.5" value="172" />
+                </div>
+                <div class="field">
+                  <label for="fatherHeightCm">Father's Height (cm)</label>
+                  <input type="number" id="fatherHeightCm" min="120" max="240" step="0.5" value="180" />
+                </div>
+                <div class="field">
+                  <label for="motherHeightCm">Mother's Height (cm)</label>
+                  <input type="number" id="motherHeightCm" min="120" max="230" step="0.5" value="164" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Height inputs (FT/IN mode) -->
+            <div id="ftInputsGroup" class="height-inputs-group hidden">
+              <div class="form-row three-col">
+                <div class="field">
+                  <label>Your Height (ft / in)</label>
+                  <div class="ft-in-pair">
+                    <input type="number" id="yourHeightFt" min="3" max="8" value="5" aria-label="Your height feet" />
+                    <input type="number" id="yourHeightIn" min="0" max="11" step="0.5" value="7.5" aria-label="Your height inches" />
+                  </div>
+                </div>
+                <div class="field">
+                  <label>Father's Height (ft / in)</label>
+                  <div class="ft-in-pair">
+                    <input type="number" id="fatherHeightFt" min="4" max="8" value="5" aria-label="Father height feet" />
+                    <input type="number" id="fatherHeightIn" min="0" max="11" step="0.5" value="11" aria-label="Father height inches" />
+                  </div>
+                </div>
+                <div class="field">
+                  <label>Mother's Height (ft / in)</label>
+                  <div class="ft-in-pair">
+                    <input type="number" id="motherHeightFt" min="4" max="8" value="5" aria-label="Mother height feet" />
+                    <input type="number" id="motherHeightIn" min="0" max="11" step="0.5" value="4.5" aria-label="Mother height inches" />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-row three-col">
+              <div class="field">
+                <label for="sleepInput">Daily Sleep (hours)</label>
+                <input type="number" id="sleepInput" min="4" max="12" step="0.5" value="7.5" />
+              </div>
+              <div class="field">
+                <label for="activitySelect">Exercise Level</label>
+                <select id="activitySelect">
+                  <option value="low">Low / Sedentary</option>
+                  <option value="moderate" selected>Moderate (3–4x/wk)</option>
+                  <option value="high">Athletic (5–6x/wk)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="postureSelect">Current Posture</label>
+                <select id="postureSelect">
+                  <option value="slouched">Slouched / Forward Neck</option>
+                  <option value="average" selected>Average</option>
+                  <option value="upright">Upright &amp; Aligned</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-footer">
+              <button type="submit" class="btn btn-primary">Analyze My Height &amp; Genes</button>
+              <span class="save-note" id="profileSavedNote">Auto-saved to your browser</span>
+            </div>
+          </form>
+
+          <!-- Results Panel -->
+          <div class="card results-card" id="resultsPanel">
+            <div class="results-top">
+              <div>
+                <span class="results-eyebrow">Mid-Parental Genetic Estimate</span>
+                <h3 class="target-readout" id="targetHeightDisplay">178.5 cm</h3>
+                <p class="range-subtext" id="targetRangeDisplay">Expected genetic range: 170.0 cm – 187.0 cm</p>
+              </div>
+              <div class="gauge-wrap" aria-label="Natural Growth Hormone Readiness Score">
+                <svg viewBox="0 0 120 120" class="score-ring">
+                  <circle cx="60" cy="60" r="50" class="ring-bg" />
+                  <circle cx="60" cy="60" r="50" class="ring-fill" id="scoreRingFill" />
+                </svg>
+                <div class="gauge-center">
+                  <strong id="ghScoreValue">74</strong>
+                  <span>GH Score</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="height-bar-card">
+              <div class="bar-labels">
+                <span>You: <strong id="barYouLabel">172 cm</strong></span>
+                <span>Father: <strong id="barFatherLabel">180 cm</strong></span>
+                <span>Target: <strong id="barTargetLabel">178.5 cm</strong></span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-range" id="geneticRangeBand"></div>
+                <div class="progress-marker marker-you" id="markerYou" title="Your Current Height"></div>
+                <div class="progress-marker marker-target" id="markerTarget" title="Genetic Midpoint"></div>
+              </div>
+            </div>
+
+            <div class="insights-list" id="geneticInsights">
+              <!-- Populated dynamically by app.js -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: What to Work Every Day -->
+    <section id="workout" class="section section-alt">
+      <div class="container">
+        <div class="section-head head-with-controls">
+          <div>
+            <span class="step-tag">Step 02 • What to Work Every Day</span>
+            <h2>Daily Natural GH, Stretching &amp; Posture Routine</h2>
+            <p>Targeted exercises to decompress your spine, fix posture, and trigger natural growth hormone pulses during deep sleep.</p>
+          </div>
+          <div class="timer-widget card">
+            <div class="timer-info">
+              <span class="timer-label" id="timerExerciseName">Ready: Dead Hang</span>
+              <strong class="timer-clock" id="timerDisplay">00:45</strong>
+            </div>
+            <div class="timer-buttons">
+              <button type="button" class="btn btn-sm btn-primary" id="timerStartBtn">Start</button>
+              <button type="button" class="btn btn-sm btn-ghost" id="timerResetBtn">Reset</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="routine-columns">
+          <div class="card routine-card">
+            <div class="routine-head">
+              <span class="time-badge morning">Morning • 12 min</span>
+              <h3>Spinal Decompression &amp; Alignment</h3>
+            </div>
+            <ul class="task-list" id="morningWorkList"></ul>
+          </div>
+
+          <div class="card routine-card">
+            <div class="routine-head">
+              <span class="time-badge afternoon">Afternoon • 25 min</span>
+              <h3>Natural HGH Pulse Training</h3>
+            </div>
+            <ul class="task-list" id="afternoonWorkList"></ul>
+          </div>
+
+          <div class="card routine-card">
+            <div class="routine-head">
+              <span class="time-badge night">Before Bed • 15 min</span>
+              <h3>Deep-Sleep GH Optimization</h3>
+            </div>
+            <ul class="task-list" id="nightWorkList"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: What to Eat Every Day -->
+    <section id="nutrition" class="section">
+      <div class="container">
+        <div class="section-head head-with-controls">
+          <div>
+            <span class="step-tag">Step 03 • What to Eat Every Day</span>
+            <h2>Daily Bone-Building &amp; HGH-Friendly Meal Plan</h2>
+            <p>Foods rich in complete protein, arginine, calcium, vitamin D3, zinc, and magnesium — timed to support nocturnal growth hormone release.</p>
+          </div>
+          <div class="diet-filter" role="group" aria-label="Dietary preference">
+            <button type="button" class="filter-btn active" data-diet="balanced">Balanced</button>
+            <button type="button" class="filter-btn" data-diet="vegetarian">Vegetarian</button>
+            <button type="button" class="filter-btn" data-diet="dairyfree">Dairy-Free</button>
+          </div>
+        </div>
+
+        <div class="nutrient-targets" id="nutrientTargets">
+          <div class="card nutrient-pill">
+            <span>Daily Protein</span>
+            <strong id="targetProtein">110g</strong>
+            <small>Tissue &amp; IGF-1 support</small>
+          </div>
+          <div class="card nutrient-pill">
+            <span>Calcium</span>
+            <strong id="targetCalcium">1,200 mg</strong>
+            <small>Bone mineral density</small>
+          </div>
+          <div class="card nutrient-pill">
+            <span>Vitamin D3</span>
+            <strong id="targetVitD">1,000–2,000 IU</strong>
+            <small>Calcium absorption</small>
+          </div>
+          <div class="card nutrient-pill">
+            <span>Water Goal</span>
+            <strong id="targetWater">2.6 L</strong>
+            <small>Spinal disc hydration</small>
+          </div>
+        </div>
+
+        <div class="meals-grid" id="mealsGrid">
+          <!-- Populated dynamically by app.js -->
+        </div>
+
+        <div class="card gh-timing-tip">
+          <div>
+            <strong>Why Meal Timing Matters for Growth Hormone:</strong>
+            Eating heavy sugar or refined carbs right before sleep spikes insulin, which temporarily suppresses your body's largest natural HGH pulse (released 60–90 minutes after falling asleep). Finish dinner 2.5–3 hours before bed; if hungry late, choose light protein like Greek yogurt or a handful of pumpkin seeds.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Interactive AI Height Coach -->
+    <section id="ai-coach" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="step-tag">Step 04 • Personalized AI Coach</span>
+          <h2>Ask ApexHeight AI About Your Genes, Workouts &amp; Meals</h2>
+          <p>The AI automatically reads your profile (your height, father's &amp; mother's genes, age, sleep, and posture) to tailor every answer.</p>
+        </div>
+
+        <div class="ai-layout">
+          <div class="card ai-sidebar">
+            <h3>Quick Questions</h3>
+            <div class="prompt-chips">
+              <button type="button" class="chip-btn" data-prompt="Analyze my father's genes and mother's genes compared to my current height.">Analyze my father's genes vs my height</button>
+              <button type="button" class="chip-btn" data-prompt="Build my exact schedule for today: what to work and what to eat.">Build my exact schedule for today</button>
+              <button type="button" class="chip-btn" data-prompt="How do I maximize natural growth hormone (HGH) without supplements?">How to boost growth hormone naturally</button>
+              <button type="button" class="chip-btn" data-prompt="Can I still grow taller at my current age?">Can I still grow taller at my age?</button>
+              <button type="button" class="chip-btn" data-prompt="What should I eat tonight before sleep for better GH release?">What should I eat tonight?</button>
+            </div>
+
+            <div class="api-optional-box">
+              <button type="button" class="link-toggle" id="toggleApiPanel">Optional: Connect Live LLM API Key ▾</button>
+              <div id="apiKeyPanel" class="api-panel hidden">
+                <p>Works 100% offline with built-in coaching logic. Optionally paste an OpenAI-compatible API key (stored in memory only) for free-form LLM chat.</p>
+                <input type="password" id="customApiKey" placeholder="sk-... (optional, stays in browser)" />
+                <input type="text" id="customApiBase" placeholder="https://api.openai.com/v1" value="https://api.openai.com/v1" />
+                <input type="text" id="customModelName" placeholder="gpt-4o-mini" value="gpt-4o-mini" />
+              </div>
+            </div>
+          </div>
+
+          <div class="card chat-window">
+            <div class="chat-messages" id="chatMessages" aria-live="polite">
+              <!-- Initial AI greeting injected by ai-coach.js -->
+            </div>
+            <form id="chatForm" class="chat-input-bar">
+              <input type="text" id="chatInput" placeholder="Ask about father's height genes, exercises, sleep, foods, or posture..." autocomplete="off" required />
+              <button type="submit" class="btn btn-primary">Send</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Daily Height & Habit Tracker -->
+    <section id="tracker" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="step-tag">Step 05 • Progress Log</span>
+          <h2>Morning Height &amp; Daily Habit Tracker</h2>
+          <p>Measure yourself at the same time every morning (right after waking up, back flat against a wall) to track spinal decompression and growth over time.</p>
+        </div>
+
+        <div class="tracker-grid">
+          <div class="card log-form-card">
+            <h3>Log Today's Check-In</h3>
+            <form id="heightLogForm">
+              <div class="field">
+                <label for="logDateInput">Date</label>
+                <input type="date" id="logDateInput" required />
+              </div>
+              <div class="field">
+                <label for="logHeightInput" id="logHeightLabel">Morning Height (cm)</label>
+                <input type="number" id="logHeightInput" step="0.1" min="100" max="240" value="172.0" required />
+              </div>
+              <div class="field">
+                <label for="logSleepInput">Last Night's Sleep (hrs)</label>
+                <input type="number" id="logSleepInput" step="0.5" min="3" max="13" value="8.0" required />
+              </div>
+              <button type="submit" class="btn btn-primary full-width">Add Check-In</button>
+            </form>
+            <div class="log-history-wrap">
+              <h4>Recent Entries</h4>
+              <ul id="logHistoryList" class="log-history-list"></ul>
+            </div>
+          </div>
+
+          <div class="card chart-card">
+            <div class="chart-header">
+              <h3>Height Trend</h3>
+              <span id="chartDeltaBadge" class="status-badge">Log 2+ days to see trend</span>
+            </div>
+            <div class="chart-container" id="heightChartContainer">
+              <svg id="heightChartSvg" viewBox="0 0 600 240" class="trend-svg" role="img" aria-label="Height progress chart"></svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p><strong>ApexHeight AI</strong> — Educational wellness, nutrition, posture &amp; natural growth-hormone habit planner. Not a substitute for licensed endocrinology or medical advice.</p>
+      <button type="button" class="btn btn-sm btn-ghost" id="resetDataBtn">Reset Saved Data</button>
+    </div>
+  </footer>
+
+  <script>
+// ApexHeight AI Coach Engine
+// Works 100% client-side with user profile context, plus optional live OpenAI-compatible endpoint.
+
+window.ApexAICoach = (function () {
+  function formatLen(cm, unit) {
+    if (unit === "ft") {
+      const totalIn = cm / 2.54;
+      let ft = Math.floor(totalIn / 12);
+      let inches = Math.round((totalIn - ft * 12) * 10) / 10;
+      if (inches >= 12) {
+        ft += 1;
+        inches = 0;
+      }
+      return `${ft}'${inches}" (${cm.toFixed(1)} cm)`;
+    }
+    return `${cm.toFixed(1)} cm`;
+  }
+
+  function buildBuiltInReply(question, ctx) {
+    const q = question.toLowerCase();
+    const {
+      profile,
+      targetCm,
+      lowRangeCm,
+      highRangeCm,
+      ghScore,
+      proteinGoal,
+      waterGoal,
+      unit
+    } = ctx;
+
+    const fatherTxt = formatLen(profile.fatherCm, unit);
+    const motherTxt = formatLen(profile.motherCm, unit);
+    const youTxt = formatLen(profile.heightCm, unit);
+    const targetTxt = formatLen(targetCm, unit);
+    const diff = targetCm - profile.heightCm;
+
+    // Medical safety check for exogenous HGH purchasing/usage
+    if (q.includes("buy") || q.includes("inject") || q.includes("pill") || q.includes("supplement") || q.includes("steroid")) {
+      return (
+        `Important Safety Guidance:\n\n` +
+        `• Never buy Human Growth Hormone (HGH) injections, pills, or "growth hormone boosters" from unverified websites. Real medical HGH is a prescription-only hormone managed by a licensed endocrinologist for diagnosed medical deficiencies.\n` +
+        `• In people whose growth plates are already fused, extra HGH will NOT lengthen leg or spine bones and can cause serious side effects (joint pain, swelling, insulin resistance, or abnormal bone thickening).\n\n` +
+        `What DOES work safely for your natural GH (${ghScore}/100 score):\n` +
+        `1. Deep slow-wave sleep (${profile.sleep < 8 ? "aim to increase from " + profile.sleep + "h to 8.5–9h" : "your " + profile.sleep + "h is solid"}).\n` +
+        `2. High-intensity bursts (sprints, jump rope, swimming) + resistance training.\n` +
+        `3. Protein (${proteinGoal}g/day) + Zinc, Magnesium, and Vitamin D3 without late-night sugar spikes.`
+      );
+    }
+
+    // Father / mother genes analysis
+    if (q.includes("father") || q.includes("mother") || q.includes("gene") || q.includes("parent") || q.includes("genetic")) {
+      const gapNote =
+        diff > 1.5
+          ? `You are currently ${diff.toFixed(1)} cm below your mid-parental genetic midpoint (${targetTxt}).`
+          : diff < -1.5
+          ? `You are already ${Math.abs(diff).toFixed(1)} cm taller than your mid-parental midpoint (${targetTxt})!`
+          : `You are right around your mid-parental genetic midpoint (${targetTxt}).`;
+
+      const ageAdvice =
+        profile.age <= 18
+          ? `At age ${profile.age}, growth plates are often still active (especially with "${profile.growthTiming}" timing), so consistent 8.5–9.5h sleep, sprints, and ${proteinGoal}g protein/day help you reach the upper half of your ${lowRangeCm.toFixed(0)}–${highRangeCm.toFixed(0)} cm range.`
+          : profile.age <= 22
+          ? `At age ${profile.age}, final vertebral/clavicle growth may still be finishing if you're a late bloomer, and spinal decompression + posture work can add 1–2.5 cm of visible standing height.`
+          : `At age ${profile.age}, long-bone growth plates have typically fused, so your biggest height win comes from fixing forward-neck/pelvic posture and morning spinal decompression (+1–3 cm visual height).`;
+
+      return (
+        `Genetics Breakdown (Father & Mother Genes):\n\n` +
+        `• Father's Height: ${fatherTxt}\n` +
+        `• Mother's Height: ${motherTxt}\n` +
+        `• Your Current Height: ${youTxt}\n` +
+        `• Mid-Parental Genetic Estimate: ${targetTxt} (normal range: ${lowRangeCm.toFixed(1)}–${highRangeCm.toFixed(1)} cm)\n\n` +
+        `${gapNote} ${ageAdvice}`
+      );
+    }
+
+    // Age / Can I still grow taller
+    if (q.includes("age") || q.includes("old") || q.includes("still grow") || q.includes("plate")) {
+      if (profile.age <= 17) {
+        return (
+          `At age ${profile.age}, yes — most people still have active growth plates! Your genetic midpoint is ${targetTxt}.\n\n` +
+          `Focus on your highest-leverage levers:\n` +
+          `1. Sleep 8.5–9.5 hours/night (your largest natural GH pulse happens in the first 90 minutes of deep sleep).\n` +
+          `2. Hit ${proteinGoal}g protein + 1,200 mg calcium daily.\n` +
+          `3. Do 20–25 min of sprints, jump rope, or swimming 4x/week plus daily hanging & cobra stretches.`
+        );
+      }
+      if (profile.age <= 21) {
+        return (
+          `At age ${profile.age}, limb growth plates are usually closing or closed, though the spine can sometimes finish slightly later (especially if you have a "${profile.growthTiming}" family pattern).\n\n` +
+          `Even if bone lengthening is complete, people with "${profile.posture}" posture often reclaim 1.5–3 cm by strengthening the upper back, stretching hip flexors, and decompressing the spine daily.`
+        );
+      }
+      return (
+        `At age ${profile.age}, growth plates in the legs and spine are fused, meaning bones no longer lengthen naturally.\n\n` +
+        `However, you can still look and measure 1–3 cm taller by:\n` +
+        `• Reversing desk slouch (Wall Angels, Thoracic Extensions, Chin Tucks)\n` +
+        `• Daily spinal decompression (Dead Hangs + Cobra Stretch)\n` +
+        `• Staying hydrated (${waterGoal} L/day) to keep intervertebral discs plump and resilient.`
+      );
+    }
+
+    // Today's exact schedule (work + eat)
+    if (q.includes("schedule") || q.includes("today") || q.includes("plan") || q.includes("routine")) {
+      return (
+        `Your Custom Daily Plan (Age ${profile.age}, GH Score ${ghScore}/100):\n\n` +
+        `MORNING (What to Work & Eat):\n` +
+        `• 10 min Decompression: 3×45s Dead Hang + Cobra Stretch + Wall Angels.\n` +
+        `• Breakfast: Eggs/Greek yogurt or tofu scramble + oats + berries (~30–35g protein) + 10 min morning sunlight for Vitamin D.\n\n` +
+        `AFTERNOON (Natural GH Pulse):\n` +
+        `• 25 min Workout: 6×20s sprints or jump rope intervals + bodyweight squats/pull-ups.\n` +
+        `• Lunch: Chicken/salmon/lentils + quinoa + leafy greens + pumpkin seeds (zinc & magnesium).\n\n` +
+        `NIGHT (Protect Deep-Sleep HGH):\n` +
+        `• Finish dinner 2.5–3 hrs before bed (avoid sugary desserts at night so insulin stays low).\n` +
+        `• 10 min Cat-Cow + Hip Flexor stretch, dark cool room, target 8.5+ hrs sleep.`
+      );
+    }
+
+    // Natural HGH optimization
+    if (q.includes("hormone") || q.includes("hgh") || q.includes("gh") || q.includes("boost")) {
+      const sleepTip =
+        profile.sleep < 8
+          ? `Your sleep is currently ${profile.sleep} hrs — raising this to 8.5+ hrs is your #1 fastest natural HGH boost.`
+          : `Your ${profile.sleep} hrs of sleep is a strong foundation for nocturnal GH release.`;
+
+      return (
+        `How to Maximize Natural Growth Hormone (HGH):\n\n` +
+        `1. Deep Slow-Wave Sleep: ~70%+ of daily GH is secreted during deep sleep. ${sleepTip}\n` +
+        `2. High-Intensity Interval Exercise: Short all-out sprints, jump rope, or heavy compound lifts trigger natural exercise-induced GH pulses.\n` +
+        `3. Low-Insulin Bedtime Window: Avoid high-sugar snacks 2–3 hours before sleep (elevated insulin blunts the nighttime GH spike).\n` +
+        `4. Amino Acids & Micronutrients: Prioritize arginine-rich foods (eggs, poultry, fish, pumpkin seeds, chickpeas) plus zinc and vitamin D3.`
+      );
+    }
+
+    // What to eat / tonight
+    if (q.includes("eat") || q.includes("food") || q.includes("diet") || q.includes("tonight") || q.includes("meal")) {
+      return (
+        `Daily Nutrition Targets for You (${profile.weightKg} kg):\n` +
+        `• Protein: ~${proteinGoal} g/day (supports IGF-1 and tissue repair)\n` +
+        `• Water: ${waterGoal} L/day (keeps spinal discs hydrated)\n\n` +
+        `Best Daily Foods:\n` +
+        `• Protein + Arginine: Eggs, chicken breast, wild salmon, Greek yogurt, lentils, pumpkin seeds\n` +
+        `• Bone Matrix (Calcium + D3 + K2): Fortified dairy or calcium-set tofu, sardines, spinach, broccoli, sunlight\n` +
+        `• Tonight before bed: Keep it light and low-sugar (e.g., plain Greek yogurt with chia seeds or a handful of almonds) at least 2 hours before sleep.`
+      );
+    }
+
+    // Workout / posture
+    if (q.includes("work") || q.includes("exercise") || q.includes("stretch") || q.includes("posture") || q.includes("hang")) {
+      return (
+        `Best Daily Exercises for Height & Posture:\n\n` +
+        `1. Dead Hang (3 × 30–60s): Gently decompresses spinal discs after sitting.\n` +
+        `2. Cobra Stretch & Cat-Cow (2 × 45s): Opens anterior chest and restores thoracic mobility.\n` +
+        `3. Wall Angels & Chin Tucks (3 × 12 reps): Reverses forward head posture (often adds 1–2 cm instantly when standing).\n` +
+        `4. Sprint Intervals / Jump Rope / Swimming (20 min, 4x/wk): Boosts natural pulsatile HGH and bone loading.`
+      );
+    }
+
+    // Default helpful summary
+    return (
+      `Here's your personalized snapshot based on your profile:\n\n` +
+      `• Your Height: ${youTxt} | Father: ${fatherTxt} | Mother: ${motherTxt}\n` +
+      `• Mid-Parental Target: ${targetTxt} | Natural GH Score: ${ghScore}/100\n\n` +
+      `Ask me specifically about:\n` +
+      `• "Analyze my father's genes vs my height"\n` +
+      `• "Build my exact schedule for today"\n` +
+      `• "What should I eat tonight?"\n` +
+      `• "How do I boost growth hormone naturally?"`
+    );
+  }
+
+  async function askLiveLLM(question, ctx, apiConfig) {
+    const systemPrompt =
+      `You are ApexHeight AI, an evidence-based height, posture, nutrition, and natural growth hormone wellness coach. ` +
+      `User profile: Age ${ctx.profile.age}, Sex ${ctx.profile.sex}, Weight ${ctx.profile.weightKg}kg, Height ${ctx.profile.heightCm}cm, ` +
+      `Father ${ctx.profile.fatherCm}cm, Mother ${ctx.profile.motherCm}cm, Mid-parental estimate ${ctx.targetCm.toFixed(1)}cm, ` +
+      `Sleep ${ctx.profile.sleep}h, Activity ${ctx.profile.activity}, Posture ${ctx.profile.posture}, GH Score ${ctx.ghScore}/100. ` +
+      `Be practical, concise, encouraging, and medically honest: never recommend buying unprescribed HGH.`;
+
+    const base = (apiConfig.baseUrl || "https://api.openai.com/v1").replace(/\/+$/, "");
+    const res = await fetch(`${base}/chat/completions`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${apiConfig.apiKey}`
+      },
+      body: JSON.stringify({
+        model: apiConfig.model || "gpt-4o-mini",
+        messages: [
+          { role: "system", content: systemPrompt },
+          { role: "user", content: question }
+        ],
+        temperature: 0.6,
+        max_tokens: 450
+      })
+    });
+
+    if (!res.ok) {
+      throw new Error(`API error (${res.status})`);
+    }
+    const data = await res.json();
+    return data.choices?.[0]?.message?.content?.trim() || buildBuiltInReply(question, ctx);
+  }
+
+  async function generateReply(question, ctx, apiConfig) {
+    if (apiConfig && apiConfig.apiKey && apiConfig.apiKey.trim().length > 8) {
+      try {
+        return await askLiveLLM(question, ctx, apiConfig);
+      } catch (err) {
+        return buildBuiltInReply(question, ctx) + `\n\n(Note: Live API fallback used — ${err.message})`;
+      }
+    }
+    return buildBuiltInReply(question, ctx);
+  }
+
+  return { generateReply };
+})();
+
+  </script>
+  <script>
+(function () {
+  const STORAGE_KEY = "apexheight_state_v1";
+
+  const DEFAULT_STATE = {
+    unit: "cm",
+    diet: "balanced",
+    profile: {
+      age: 17,
+      sex: "male",
+      weightKg: 62,
+      growthTiming: "average",
+      heightCm: 172,
+      fatherCm: 180,
+      motherCm: 164,
+      sleep: 7.5,
+      activity: "moderate",
+      posture: "average"
+    },
+    completedTasks: {},
+    completedMeals: {},
+    logs: [
+      { date: offsetDate(-6), heightCm: 171.6, sleep: 7.5 },
+      { date: offsetDate(-3), heightCm: 171.8, sleep: 8.0 },
+      { date: offsetDate(0), heightCm: 172.0, sleep: 8.5 }
+    ]
+  };
+
+  function offsetDate(days) {
+    const d = new Date();
+    d.setDate(d.getDate() + days);
+    return d.toISOString().slice(0, 10);
+  }
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return structuredClone(DEFAULT_STATE);
+      const parsed = JSON.parse(raw);
+      return {
+        ...structuredClone(DEFAULT_STATE),
+        ...parsed,
+        profile: { ...DEFAULT_STATE.profile, ...(parsed.profile || {}) }
+      };
+    } catch {
+      return structuredClone(DEFAULT_STATE);
+    }
+  }
+
+  let state = loadState();
+
+  function saveState() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  }
+
+  // --- Unit Helpers ---
+  function cmToFtIn(cm) {
+    const totalIn = cm / 2.54;
+    let ft = Math.floor(totalIn / 12);
+    let inches = Math.round((totalIn - ft * 12) * 2) / 2;
+    if (inches >= 12) {
+      ft += 1;
+      inches = 0;
+    }
+    return { ft, inches };
+  }
+
+  function ftInToCm(ft, inches) {
+    return Math.round(((Number(ft) || 0) * 12 + (Number(inches) || 0)) * 2.54 * 10) / 10;
+  }
+
+  function formatHeight(cm) {
+    if (state.unit === "ft") {
+      const { ft, inches } = cmToFtIn(cm);
+      return `${ft}'${inches}"`;
+    }
+    return `${cm.toFixed(1).replace(/\.0$/, "")} cm`;
+  }
+
+  // --- Core Calculations ---
+  function computeAnalysis() {
+    const p = state.profile;
+    const sexOffset = p.sex === "male" ? 13 : -13;
+    const targetCm = (p.fatherCm + p.motherCm + sexOffset) / 2;
+    const lowRangeCm = targetCm - 8.5;
+    const highRangeCm = targetCm + 8.5;
+
+    // Natural GH & Posture Readiness Score (0-100)
+    let score = 40;
+    if (p.sleep >= 8.5) score += 28;
+    else if (p.sleep >= 7.5) score += 21;
+    else if (p.sleep >= 6.5) score += 12;
+    else score += 4;
+
+    if (p.activity === "high") score += 20;
+    else if (p.activity === "moderate") score += 15;
+    else score += 6;
+
+    if (p.posture === "upright") score += 12;
+    else if (p.posture === "average") score += 7;
+    else score += 2;
+
+    const ghScore = Math.min(100, Math.max(15, Math.round(score)));
+
+    // Growth Phase
+    let phaseLabel = "Active Growth Window";
+    let postureGainText = "+1–2 cm";
+    if (p.age >= 23) {
+      phaseLabel = "Posture & Decompression";
+      postureGainText = p.posture === "slouched" ? "+2–3 cm" : "+1–2 cm";
+    } else if (p.age >= 19) {
+      phaseLabel = p.growthTiming === "late" ? "Late Plate Window" : "Final Spine & Posture";
+      postureGainText = "+1.5–2.5 cm";
+    }
+
+    const proteinMultiplier = p.activity === "high" ? 1.9 : p.activity === "moderate" ? 1.65 : 1.4;
+    const proteinGoal = Math.round(p.weightKg * proteinMultiplier);
+    const waterGoal = (Math.max(1.8, p.weightKg * 0.038 + (p.activity === "high" ? 0.5 : 0.2))).toFixed(1);
+    const calciumGoal = p.age <= 18 ? "1,300 mg" : "1,000–1,200 mg";
+
+    return {
+      profile: p,
+      targetCm,
+      lowRangeCm,
+      highRangeCm,
+      ghScore,
+      phaseLabel,
+      postureGainText,
+      proteinGoal,
+      waterGoal,
+      calciumGoal,
+      unit: state.unit
+    };
+  }
+
+  // --- Routine & Meal Data ---
+  const WORKOUT_DATA = {
+    morning: [
+      { id: "m1", name: "Bar Dead Hang", meta: "3 sets × 45 sec • Decompresses spine", seconds: 45 },
+      { id: "m2", name: "Cobra Stretch", meta: "3 sets × 30 sec • Opens chest & lower back", seconds: 30 },
+      { id: "m3", name: "Wall Angels + Chin Tucks", meta: "3 × 12 reps • Fixes forward neck slouch", seconds: 40 },
+      { id: "m4", name: "Morning Sunlight Walk", meta: "10 min • Triggers Vitamin D & circadian rhythm", seconds: 600 }
+    ],
+    afternoon: [
+      { id: "a1", name: "HIIT Sprints or Jump Rope", meta: "8 × 20s fast / 40s rest • Natural HGH pulse", seconds: 20 },
+      { id: "a2", name: "Bodyweight Squats & Lunges", meta: "3 × 15 reps • Bone-loading stimulus", seconds: 60 },
+      { id: "a3", name: "Pull-Ups / Inverted Rows", meta: "3 × max clean reps • Upper-back posture", seconds: 45 },
+      { id: "a4", name: "Swimming or Cycling Cooldown", meta: "10–15 min • Full-body low-impact extension", seconds: 600 }
+    ],
+    night: [
+      { id: "n1", name: "Cat-Cow Thoracic Mobility", meta: "2 sets × 45 sec • Releases daily spinal load", seconds: 45 },
+      { id: "n2", name: "Kneeling Hip Flexor Stretch", meta: "2 × 30 sec/side • Corrects anterior pelvic tilt", seconds: 30 },
+      { id: "n3", name: "Zero Screens & Cool Dark Room", meta: "45 min pre-bed • Protects deep-sleep GH surge", seconds: 60 },
+      { id: "n4", name: "Sleep Back-Aligned (8.5+ hrs)", meta: "Thin pillow under neck • Maximum nocturnal HGH", seconds: 0 }
+    ]
+  };
+
+  const MEAL_PLANS = {
+    balanced: [
+      {
+        id: "meal1",
+        slot: "Breakfast • 8:00 AM",
+        title: "3 Eggs, Oats & Berry Bowl",
+        desc: "3 whole eggs scrambled with spinach, rolled oats cooked in fortified milk, blueberries, and 1 tbsp chia seeds.",
+        tags: ["~32g Protein", "Vitamin D & Choline", "Slow Carbs"]
+      },
+      {
+        id: "meal2",
+        slot: "Lunch • 1:00 PM",
+        title: "Grilled Chicken / Salmon Quinoa Plate",
+        desc: "150g chicken breast or wild salmon, 1 cup cooked quinoa, steamed broccoli, bell peppers, and olive oil.",
+        tags: ["~42g Protein", "L-Arginine", "Calcium + K2"]
+      },
+      {
+        id: "meal3",
+        slot: "Afternoon Fuel • 4:30 PM",
+        title: "Greek Yogurt & Pumpkin Seed Crunch",
+        desc: "200g plain Greek yogurt with 25g roasted pumpkin seeds, banana slices, and a pinch of cinnamon.",
+        tags: ["~24g Protein", "Zinc & Magnesium", "Pre-Workout"]
+      },
+      {
+        id: "meal4",
+        slot: "Dinner • 7:30 PM (2.5h Pre-Sleep)",
+        title: "Lean Beef or Fish, Sweet Potato & Greens",
+        desc: "High-protein dinner with sautéed kale and sweet potato. Skip sugary desserts at night so insulin stays low before sleep.",
+        tags: ["~35g Protein", "Low Night Insulin", "Iron + Zinc"]
+      }
+    ],
+    vegetarian: [
+      {
+        id: "meal1",
+        slot: "Breakfast • 8:00 AM",
+        title: "Paneer/Tofu Scramble & Fortified Milk Oats",
+        desc: "120g crumbled paneer or calcium-set tofu with turmeric & spinach, plus oats and walnuts.",
+        tags: ["~30g Protein", "Calcium", "Omega-3"]
+      },
+      {
+        id: "meal2",
+        slot: "Lunch • 1:00 PM",
+        title: "Lentil, Chickpea & Quinoa Power Bowl",
+        desc: "1.5 cups cooked red lentils & chickpeas over quinoa with broccoli, sesame seeds (tahini), and lemon.",
+        tags: ["~34g Protein", "L-Arginine", "Zinc + Iron"]
+      },
+      {
+        id: "meal3",
+        slot: "Afternoon Fuel • 4:30 PM",
+        title: "Greek Yogurt Smoothie & Pumpkin Seeds",
+        desc: "200g Greek yogurt blended with berries, hemp hearts, and 2 tbsp pumpkin seeds.",
+        tags: ["~28g Protein", "Magnesium", "Vitamin B12"]
+      },
+      {
+        id: "meal4",
+        slot: "Dinner • 7:30 PM (2.5h Pre-Sleep)",
+        title: "Edamame Stir-Fry & Cottage Cheese",
+        desc: "Shelled edamame, bok choy, mushrooms, and 100g low-fat cottage cheese (casein supports overnight recovery).",
+        tags: ["~32g Protein", "Slow Casein", "Low Night Sugar"]
+      }
+    ],
+    dairyfree: [
+      {
+        id: "meal1",
+        slot: "Breakfast • 8:00 AM",
+        title: "Eggs, Avocado & Fortified Soy/Almond Oats",
+        desc: "3 eggs with avocado on whole-grain toast plus oats made with calcium- & Vitamin D-fortified soy milk.",
+        tags: ["~30g Protein", "Fortified Ca + D3", "Healthy Fats"]
+      },
+      {
+        id: "meal2",
+        slot: "Lunch • 1:00 PM",
+        title: "Sardine/Salmon, White Bean & Greens Salad",
+        desc: "150g salmon or canned sardines (bone-in for high calcium!), white beans, arugula, and olive oil.",
+        tags: ["~40g Protein", "High Calcium", "Vitamin D3"]
+      },
+      {
+        id: "meal3",
+        slot: "Afternoon Fuel • 4:30 PM",
+        title: "Plant Protein Shake & Pumpkin Seeds",
+        desc: "Pea/rice protein isolate shake in fortified soy milk with 30g pumpkin seeds and almonds.",
+        tags: ["~30g Protein", "Zinc & Arginine", "Dairy-Free"]
+      },
+      {
+        id: "meal4",
+        slot: "Dinner • 7:30 PM (2.5h Pre-Sleep)",
+        title: "Turkey / Tofu Stir-Fry with Broccoli & Sesame",
+        desc: "150g turkey breast or extra-firm calcium-set tofu, broccoli, sesame seeds, and brown rice.",
+        tags: ["~36g Protein", "Calcium + K2", "Low Night Sugar"]
+      }
+    ]
+  };
+
+  // --- DOM References ---
+  const unitButtons = document.querySelectorAll(".unit-btn");
+  const dietButtons = document.querySelectorAll(".filter-btn");
+  const cmInputsGroup = document.getElementById("cmInputsGroup");
+  const ftInputsGroup = document.getElementById("ftInputsGroup");
+  const profileForm = document.getElementById("profileForm");
+
+  function syncFormFromState() {
+    const p = state.profile;
+    document.getElementById("ageInput").value = p.age;
+    document.getElementById("sexSelect").value = p.sex;
+    document.getElementById("weightInput").value = p.weightKg;
+    document.getElementById("growthTimingSelect").value = p.growthTiming;
+    document.getElementById("sleepInput").value = p.sleep;
+    document.getElementById("activitySelect").value = p.activity;
+    document.getElementById("postureSelect").value = p.posture;
+
+    document.getElementById("yourHeightCm").value = p.heightCm;
+    document.getElementById("fatherHeightCm").value = p.fatherCm;
+    document.getElementById("motherHeightCm").value = p.motherCm;
+
+    const y = cmToFtIn(p.heightCm);
+    const f = cmToFtIn(p.fatherCm);
+    const m = cmToFtIn(p.motherCm);
+    document.getElementById("yourHeightFt").value = y.ft;
+    document.getElementById("yourHeightIn").value = y.inches;
+    document.getElementById("fatherHeightFt").value = f.ft;
+    document.getElementById("fatherHeightIn").value = f.inches;
+    document.getElementById("motherHeightFt").value = m.ft;
+    document.getElementById("motherHeightIn").value = m.inches;
+
+    unitButtons.forEach((b) => b.classList.toggle("active", b.dataset.unit === state.unit));
+    cmInputsGroup.classList.toggle("hidden", state.unit !== "cm");
+    ftInputsGroup.classList.toggle("hidden", state.unit !== "ft");
+
+    dietButtons.forEach((b) => b.classList.toggle("active", b.dataset.diet === state.diet));
+
+    const logHeightLabel = document.getElementById("logHeightLabel");
+    const logHeightInput = document.getElementById("logHeightInput");
+    logHeightLabel.textContent = state.unit === "cm" ? "Morning Height (cm)" : "Morning Height (inches total, e.g. 68.5)";
+    logHeightInput.value =
+      state.unit === "cm" ? p.heightCm.toFixed(1) : (p.heightCm / 2.54).toFixed(1);
+    logHeightInput.min = state.unit === "cm" ? "100" : "40";
+    logHeightInput.max = state.unit === "cm" ? "240" : "95";
+
+    const logDateInput = document.getElementById("logDateInput");
+    if (!logDateInput.value) {
+      logDateInput.value = offsetDate(0);
+    }
+  }
+
+  function readFormIntoState() {
+    const p = state.profile;
+    p.age = Math.max(8, Math.min(70, Number(document.getElementById("ageInput").value) || 17));
+    p.sex = document.getElementById("sexSelect").value;
+    p.weightKg = Math.max(25, Math.min(200, Number(document.getElementById("weightInput").value) || 62));
+    p.growthTiming = document.getElementById("growthTimingSelect").value;
+    p.sleep = Math.max(4, Math.min(12, Number(document.getElementById("sleepInput").value) || 7.5));
+    p.activity = document.getElementById("activitySelect").value;
+    p.posture = document.getElementById("postureSelect").value;
+
+    if (state.unit === "cm") {
+      p.heightCm = Number(document.getElementById("yourHeightCm").value) || 172;
+      p.fatherCm = Number(document.getElementById("fatherHeightCm").value) || 180;
+      p.motherCm = Number(document.getElementById("motherHeightCm").value) || 164;
+    } else {
+      p.heightCm = ftInToCm(
+        document.getElementById("yourHeightFt").value,
+        document.getElementById("yourHeightIn").value
+      );
+      p.fatherCm = ftInToCm(
+        document.getElementById("fatherHeightFt").value,
+        document.getElementById("fatherHeightIn").value
+      );
+      p.motherCm = ftInToCm(
+        document.getElementById("motherHeightFt").value,
+        document.getElementById("motherHeightIn").value
+      );
+    }
+    saveState();
+  }
+
+  // --- Rendering ---
+  function renderDashboard() {
+    const a = computeAnalysis();
+    const p = a.profile;
+
+    // Hero Snapshot
+    document.getElementById("heroPhaseBadge").textContent = a.phaseLabel;
+    document.getElementById("heroCurrentHeight").textContent = formatHeight(p.heightCm);
+    document.getElementById("heroGeneticTarget").textContent = formatHeight(a.targetCm);
+    document.getElementById("heroGhScore").textContent = `${a.ghScore} / 100`;
+    document.getElementById("pillarSleep").textContent = `${p.sleep} hrs`;
+    document.getElementById("pillarProtein").textContent = `${a.proteinGoal} g/day`;
+    document.getElementById("pillarPosture").textContent = a.postureGainText;
+
+    // Results Card
+    document.getElementById("targetHeightDisplay").textContent = formatHeight(a.targetCm);
+    document.getElementById("targetRangeDisplay").textContent =
+      `Expected genetic range: ${formatHeight(a.lowRangeCm)} – ${formatHeight(a.highRangeCm)}`;
+    document.getElementById("ghScoreValue").textContent = a.ghScore;
+
+    // SVG Ring progress (circumference = 2 * pi * 50 = 314.16)
+    const ring = document.getElementById("scoreRingFill");
+    const offset = 314.16 * (1 - a.ghScore / 100);
+    ring.style.strokeDashoffset = offset.toFixed(1);
+
+    // Height Bar Markers
+    const minBar = Math.min(p.heightCm, a.lowRangeCm) - 6;
+    const maxBar = Math.max(p.heightCm, p.fatherCm, a.highRangeCm) + 6;
+    const span = Math.max(20, maxBar - minBar);
+    const pct = (val) => Math.max(2, Math.min(98, ((val - minBar) / span) * 100));
+
+    document.getElementById("barYouLabel").textContent = formatHeight(p.heightCm);
+    document.getElementById("barFatherLabel").textContent = formatHeight(p.fatherCm);
+    document.getElementById("barTargetLabel").textContent = formatHeight(a.targetCm);
+
+    const rangeBand = document.getElementById("geneticRangeBand");
+    const leftPct = pct(a.lowRangeCm);
+    const rightPct = pct(a.highRangeCm);
+    rangeBand.style.left = `${leftPct}%`;
+    rangeBand.style.width = `${Math.max(4, rightPct - leftPct)}%`;
+
+    document.getElementById("markerYou").style.left = `${pct(p.heightCm)}%`;
+    document.getElementById("markerTarget").style.left = `${pct(a.targetCm)}%`;
+
+    // Insights
+    const diff = a.targetCm - p.heightCm;
+    const fatherInsight =
+      p.fatherCm >= 178
+        ? `Strong paternal height gene (${formatHeight(p.fatherCm)}) lifts your mid-parental estimate to ${formatHeight(a.targetCm)}.`
+        : `Your father's height (${formatHeight(p.fatherCm)}) and mother's height (${formatHeight(p.motherCm)}) place your genetic midpoint at ${formatHeight(a.targetCm)}.`;
+
+    const growthWindowInsight =
+      p.age <= 18
+        ? `Age ${p.age} (${p.growthTiming} pattern): Growth plates are typically still open. Remaining gap to midpoint: ${diff > 0 ? "+" + diff.toFixed(1) + " cm" : "already at/above target"}.`
+        : p.age <= 22
+        ? `Age ${p.age}: Late growth window. Combine deep sleep + sprints with spinal decompression to maximize final centimeters.`
+        : `Age ${p.age}: Long bones are fused, so focus on reclaiming ${a.postureGainText} via posture alignment & spinal decompression.`;
+
+    const sleepInsight =
+      p.sleep < 8
+        ? `Sleep opportunity: Increasing sleep from ${p.sleep}h to 8.5–9h is the fastest way to boost your nocturnal natural GH pulse.`
+        : `Great sleep habit (${p.sleep}h) — this strongly supports deep-sleep natural GH release.`;
+
+    document.getElementById("geneticInsights").innerHTML = [
+      fatherInsight,
+      growthWindowInsight,
+      sleepInsight
+    ]
+      .map((txt) => `<div class="insight-item">${txt}</div>`)
+      .join("");
+
+    // Nutrition Targets
+    document.getElementById("targetProtein").textContent = `${a.proteinGoal}g`;
+    document.getElementById("targetCalcium").textContent = a.calciumGoal;
+    document.getElementById("targetVitD").textContent = p.age <= 18 ? "1,000–1,500 IU" : "1,500–2,000 IU";
+    document.getElementById("targetWater").textContent = `${a.waterGoal} L`;
+
+    updateChecklistProgress();
+  }
+
+  function renderWorkouts() {
+    const map = {
+      morningWorkList: WORKOUT_DATA.morning,
+      afternoonWorkList: WORKOUT_DATA.afternoon,
+      nightWorkList: WORKOUT_DATA.night
+    };
+
+    Object.entries(map).forEach(([elId, items]) => {
+      const ul = document.getElementById(elId);
+      ul.innerHTML = items
+        .map((item) => {
+          const checked = !!state.completedTasks[item.id];
+          const timerBtn =
+            item.seconds > 0
+              ? `<button type="button" class="timer-trigger" data-seconds="${item.seconds}" data-name="${item.name}">⏱ ${item.seconds}s</button>`
+              : "";
+          return `
+            <li class="task-item ${checked ? "done" : ""}">
+              <div class="task-top">
+                <label class="task-check-label">
+                  <input type="checkbox" class="work-checkbox" data-id="${item.id}" ${checked ? "checked" : ""} />
+                  <span>${item.name}</span>
+                </label>
+                ${timerBtn}
+              </div>
+              <span class="task-meta">${item.meta}</span>
+            </li>
+          `;
+        })
+        .join("");
+    });
+
+    ulEvents();
+  }
+
+  function ulEvents() {
+    document.querySelectorAll(".work-checkbox").forEach((cb) => {
+      cb.addEventListener("change", (e) => {
+        const id = e.target.dataset.id;
+        state.completedTasks[id] = e.target.checked;
+        saveState();
+        e.target.closest(".task-item").classList.toggle("done", e.target.checked);
+        updateChecklistProgress();
+      });
+    });
+
+    document.querySelectorAll(".timer-trigger").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        setTimer(Number(btn.dataset.seconds), btn.dataset.name);
+        startTimer();
+      });
+    });
+  }
+
+  function renderMeals() {
+    const meals = MEAL_PLANS[state.diet] || MEAL_PLANS.balanced;
+    const grid = document.getElementById("mealsGrid");
+    grid.innerHTML = meals
+      .map((meal) => {
+        const checked = !!state.completedMeals[meal.id];
+        return `
+          <article class="card meal-card">
+            <div class="meal-header">
+              <span class="meal-slot">${meal.slot}</span>
+              <label class="meal-check">
+                <input type="checkbox" class="meal-checkbox" data-id="${meal.id}" ${checked ? "checked" : ""} />
+                Done
+              </label>
+            </div>
+            <h3>${meal.title}</h3>
+            <p>${meal.desc}</p>
+            <div class="nutrient-tags">
+              ${meal.tags.map((t) => `<span class="nutrient-tag">${t}</span>`).join("")}
+            </div>
+          </article>
+        `;
+      })
+      .join("");
+
+    document.querySelectorAll(".meal-checkbox").forEach((cb) => {
+      cb.addEventListener("change", (e) => {
+        state.completedMeals[e.target.dataset.id] = e.target.checked;
+        saveState();
+        updateChecklistProgress();
+      });
+    });
+  }
+
+  function updateChecklistProgress() {
+    const totalWork = WORKOUT_DATA.morning.length + WORKOUT_DATA.afternoon.length + WORKOUT_DATA.night.length;
+    const totalMeals = 4;
+    const doneWork = Object.values(state.completedTasks).filter(Boolean).length;
+    const doneMeals = Object.values(state.completedMeals).filter(Boolean).length;
+    const pct = Math.round(((doneWork + doneMeals) / (totalWork + totalMeals)) * 100);
+    document.getElementById("heroDailyProgress").textContent = `${pct}%`;
+  }
+
+  // --- Exercise Timer ---
+  let timerTotal = 45;
+  let timerRemaining = 45;
+  let timerInterval = null;
+
+  function formatClock(sec) {
+    const m = Math.floor(sec / 60);
+    const s = sec % 60;
+    return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+  }
+
+  function playChime() {
+    try {
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "sine";
+      osc.frequency.value = 660;
+      gain.gain.setValueAtTime(0.15, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.45);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start();
+      osc.stop(ctx.currentTime + 0.45);
+    } catch {
+      // Audio optional
+    }
+  }
+
+  function setTimer(seconds, name) {
+    clearInterval(timerInterval);
+    timerInterval = null;
+    timerTotal = seconds;
+    timerRemaining = seconds;
+    document.getElementById("timerExerciseName").textContent = `Active: ${name}`;
+    document.getElementById("timerDisplay").textContent = formatClock(timerRemaining);
+    document.getElementById("timerStartBtn").textContent = "Start";
+  }
+
+  function startTimer() {
+    const btn = document.getElementById("timerStartBtn");
+    if (timerInterval) {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      btn.textContent = "Resume";
+      return;
+    }
+    if (timerRemaining <= 0) timerRemaining = timerTotal;
+    btn.textContent = "Pause";
+    timerInterval = setInterval(() => {
+      timerRemaining -= 1;
+      document.getElementById("timerDisplay").textContent = formatClock(Math.max(0, timerRemaining));
+      if (timerRemaining <= 0) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        btn.textContent = "Start";
+        playChime();
+      }
+    }, 1000);
+  }
+
+  document.getElementById("timerStartBtn").addEventListener("click", startTimer);
+  document.getElementById("timerResetBtn").addEventListener("click", () => {
+    clearInterval(timerInterval);
+    timerInterval = null;
+    timerRemaining = timerTotal;
+    document.getElementById("timerDisplay").textContent = formatClock(timerRemaining);
+    document.getElementById("timerStartBtn").textContent = "Start";
+  });
+
+  // --- AI Chat ---
+  const chatMessages = document.getElementById("chatMessages");
+  const chatForm = document.getElementById("chatForm");
+  const chatInput = document.getElementById("chatInput");
+
+  function appendChatMessage(role, text) {
+    const div = document.createElement("div");
+    div.className = `msg ${role === "user" ? "msg-user" : "msg-ai"}`;
+    const author = document.createElement("span");
+    author.className = "msg-author";
+    author.textContent = role === "user" ? "You" : "ApexHeight AI";
+    const body = document.createElement("div");
+    body.textContent = text;
+    div.appendChild(author);
+    div.appendChild(body);
+    chatMessages.appendChild(div);
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+  }
+
+  async function handleUserQuestion(text) {
+    const trimmed = text.trim();
+    if (!trimmed) return;
+    appendChatMessage("user", trimmed);
+    chatInput.value = "";
+
+    const apiConfig = {
+      apiKey: document.getElementById("customApiKey").value,
+      baseUrl: document.getElementById("customApiBase").value,
+      model: document.getElementById("customModelName").value
+    };
+    const reply = await window.ApexAICoach.generateReply(trimmed, computeAnalysis(), apiConfig);
+    appendChatMessage("ai", reply);
+  }
+
+  chatForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    handleUserQuestion(chatInput.value);
+  });
+
+  document.querySelectorAll(".chip-btn").forEach((chip) => {
+    chip.addEventListener("click", () => {
+      handleUserQuestion(chip.dataset.prompt);
+    });
+  });
+
+  document.getElementById("toggleApiPanel").addEventListener("click", () => {
+    document.getElementById("apiKeyPanel").classList.toggle("hidden");
+  });
+
+  // --- Height Log & SVG Trend Chart ---
+  function renderLogsAndChart() {
+    const sorted = [...state.logs].sort((a, b) => a.date.localeCompare(b.date));
+    const list = document.getElementById("logHistoryList");
+    list.innerHTML = [...sorted]
+      .reverse()
+      .slice(0, 6)
+      .map(
+        (entry) => `
+        <li>
+          <span>${entry.date}</span>
+          <strong>${formatHeight(entry.heightCm)} • ${entry.sleep}h sleep</strong>
+        </li>
+      `
+      )
+      .join("");
+
+    const badge = document.getElementById("chartDeltaBadge");
+    if (sorted.length >= 2) {
+      const delta = sorted[sorted.length - 1].heightCm - sorted[0].heightCm;
+      const sign = delta >= 0 ? "+" : "";
+      badge.textContent = `${sign}${delta.toFixed(1)} cm over ${sorted.length} check-ins`;
+    } else {
+      badge.textContent = "Log 2+ days to see trend";
+    }
+
+    const svg = document.getElementById("heightChartSvg");
+    if (sorted.length === 0) {
+      svg.innerHTML = `<text x="300" y="120" text-anchor="middle" fill="#64748b" font-size="14">No entries yet. Add your morning height check-in.</text>`;
+      return;
+    }
+
+    const W = 600;
+    const H = 240;
+    const padX = 52;
+    const padY = 30;
+    const heights = sorted.map((d) => d.heightCm);
+    const minH = Math.min(...heights) - 1;
+    const maxH = Math.max(...heights) + 1;
+    const rangeH = Math.max(2, maxH - minH);
+
+    const points = sorted.map((d, i) => {
+      const x =
+        sorted.length === 1
+          ? W / 2
+          : padX + (i / (sorted.length - 1)) * (W - padX * 2);
+      const y = H - padY - ((d.heightCm - minH) / rangeH) * (H - padY * 2);
+      return { x, y, ...d };
+    });
+
+    const polylinePts = points.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ");
+    const gridLines = [0, 0.5, 1]
+      .map((f) => {
+        const y = H - padY - f * (H - padY * 2);
+        const val = (minH + f * rangeH).toFixed(1);
+        return `
+          <line x1="${padX}" y1="${y}" x2="${W - padX}" y2="${y}" stroke="#dbe4f0" stroke-dasharray="4 4" />
+          <text x="${padX - 8}" y="${y + 4}" text-anchor="end" fill="#64748b" font-size="11">${val}cm</text>
+        `;
+      })
+      .join("");
+
+    const dots = points
+      .map(
+        (p) => `
+        <circle cx="${p.x}" cy="${p.y}" r="5" fill="#0f766e" stroke="#ffffff" stroke-width="2" />
+        <text x="${p.x}" y="${p.y - 10}" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="600">${p.heightCm.toFixed(1)}</text>
+        <text x="${p.x}" y="${H - 8}" text-anchor="middle" fill="#64748b" font-size="10">${p.date.slice(5)}</text>
+      `
+      )
+      .join("");
+
+    svg.innerHTML = `
+      ${gridLines}
+      <polyline fill="none" stroke="#0f766e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="${polylinePts}" />
+      ${dots}
+    `;
+  }
+
+  document.getElementById("heightLogForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const date = document.getElementById("logDateInput").value;
+    const rawVal = Number(document.getElementById("logHeightInput").value);
+    const sleep = Number(document.getElementById("logSleepInput").value);
+    const heightCm = state.unit === "cm" ? rawVal : Math.round(rawVal * 2.54 * 10) / 10;
+
+    const existingIdx = state.logs.findIndex((item) => item.date === date);
+    if (existingIdx >= 0) {
+      state.logs[existingIdx] = { date, heightCm, sleep };
+    } else {
+      state.logs.push({ date, heightCm, sleep });
+    }
+    saveState();
+    renderLogsAndChart();
+  });
+
+  // --- Form & Toggle Listeners ---
+  profileForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    readFormIntoState();
+    syncFormFromState();
+    renderDashboard();
+    const note = document.getElementById("profileSavedNote");
+    note.textContent = "Updated & saved!";
+    setTimeout(() => {
+      note.textContent = "Auto-saved to your browser";
+    }, 1800);
+  });
+
+  profileForm.addEventListener("change", () => {
+    readFormIntoState();
+    renderDashboard();
+  });
+
+  unitButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      readFormIntoState();
+      state.unit = btn.dataset.unit;
+      saveState();
+      syncFormFromState();
+      renderDashboard();
+      renderLogsAndChart();
+    });
+  });
+
+  dietButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.diet = btn.dataset.diet;
+      saveState();
+      dietButtons.forEach((b) => b.classList.toggle("active", b.dataset.diet === state.diet));
+      renderMeals();
+    });
+  });
+
+  document.getElementById("resetDataBtn").addEventListener("click", () => {
+    localStorage.removeItem(STORAGE_KEY);
+    state = structuredClone(DEFAULT_STATE);
+    syncFormFromState();
+    renderDashboard();
+    renderWorkouts();
+    renderMeals();
+    renderLogsAndChart();
+  });
+
+  // --- Init ---
+  syncFormFromState();
+  renderDashboard();
+  renderWorkouts();
+  renderMeals();
+  renderLogsAndChart();
+  appendChatMessage(
+    "ai",
+    "Welcome to ApexHeight AI! Fill in your father's height, mother's height, and your stats above — then click any quick question or ask me what to work and what to eat today."
+  );
+})();
+
+  </script>
+</body>
+</html>
+
